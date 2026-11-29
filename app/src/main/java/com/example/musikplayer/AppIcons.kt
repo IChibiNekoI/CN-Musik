@@ -164,9 +164,10 @@ fun AlbumDiscIcon(
 @Composable
 fun PlayTriangleIcon(
     modifier: Modifier = Modifier, iconSize: Dp = 24.dp,
-    tint: Color = LocalContentColor.current, description: String? = null
+    tint: Color = LocalContentColor.current, description: String? = null,
+    strokeWidth: Float = ICON_STROKE
 ) {
-    LineIcon(modifier, iconSize, tint, description) { c, st, k ->
+    LineIcon(modifier, iconSize, tint, description, strokeWidth) { c, st, k ->
         // größeres Dreieck mit weich gerundeten Ecken, wie die Tasten im Player
         drawPath(
             polyPath(k, 7f, 4.6f, 19.6f, 12f, 7f, 19.4f, closed = true),

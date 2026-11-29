@@ -169,6 +169,23 @@ internal fun GridTile(
 
 /* ---------- Suche: Albenzeile, Karten, Überschriften ---------- */
 
+/**
+ * Tasten rechts in der Kopfzeile eines Albums: Abspielen und Zufall, im Stil der Playlist-Kopfzeile
+ * (gleiche Größe und Strichdicke wie das Zufall-Symbol).
+ */
+internal fun albumHeaderActions(onPlay: () -> Unit, onShuffle: () -> Unit): @Composable () -> Unit = {
+    BounceIconButton(onClick = onPlay) {
+        PlayTriangleIcon(
+            iconSize = 26.dp,
+            strokeWidth = PLUS_MATCHING_SHUFFLE_STROKE,
+            description = str(R.string.play_album)
+        )
+    }
+    BounceIconButton(onClick = onShuffle) {
+        ShuffleIcon(description = str(R.string.cd_shuffle))
+    }
+}
+
 /** Erscheinungsjahr eines Albums: das früheste Jahr aus den Tags der Titel, 0 = unbekannt */
 internal fun albumYearOf(songs: List<Song>): Int = songs.map { it.year }.filter { it > 0 }.minOrNull() ?: 0
 

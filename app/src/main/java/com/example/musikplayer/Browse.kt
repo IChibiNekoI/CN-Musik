@@ -608,7 +608,14 @@ fun LibraryScreen(
                     (albums.firstOrNull { it.first == openName }?.second ?: emptyList())
                         .sortedWith(compareBy<Song>({ it.track }, { it.title.lowercase() }))
                 }
-                DetailHeader(openName, onBack = { searchAlbum = null })
+                DetailHeader(
+                    openName,
+                    onBack = { searchAlbum = null },
+                    // Rechts: Album abspielen und Zufallswiedergabe
+                    action = if (ordered.isNotEmpty()) {
+                        albumHeaderActions(onPlay = { onPlay(ordered, 0) }, onShuffle = { onShufflePlay(ordered) })
+                    } else null
+                )
                 HapticLazyColumn(Modifier.weight(1f), contentPadding = PaddingValues(bottom = bottomSpace)) {
                     itemsIndexed(ordered, key = { _, s -> s.id }) { i, s ->
                         SongRow(
@@ -875,7 +882,14 @@ fun LibraryScreen(
                         (albums.firstOrNull { it.first == name }?.second ?: emptyList())
                             .sortedWith(compareBy<Song>({ it.track }, { it.title.lowercase() }))
                     }
-                    DetailHeader(name, onBack = { closeAlbum() })
+                    DetailHeader(
+                        name,
+                        onBack = { closeAlbum() },
+                        // Rechts: Album abspielen und Zufallswiedergabe, im Stil der Playlist
+                        action = if (ordered.isNotEmpty()) {
+                            albumHeaderActions(onPlay = { onPlay(ordered, 0) }, onShuffle = { onShufflePlay(ordered) })
+                        } else null
+                    )
                     HapticLazyColumn(Modifier.weight(1f), contentPadding = PaddingValues(bottom = bottomSpace), state = albumDetailState) {
                         itemsIndexed(ordered, key = { _, s -> s.id }) { i, s ->
                             SongRow(
