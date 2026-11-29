@@ -842,7 +842,7 @@ fun LibraryScreen(
                                 subtitle = albumArtistOf(list),
                                 detail = trackMetaOf(list),
                                 onClick = { openAlbum = albumName },
-                                cover = { w -> Cover(list.first(), w) }
+                                cover = { w -> AlbumCoverWithYear(list, w) }
                             )
                         }
                     }
@@ -864,6 +864,7 @@ fun LibraryScreen(
                                     }
                                 },
                                 leadingContent = { Cover(list.first(), 56.dp) },
+                                trailingContent = albumYearTrailing(list),
                                 colors = clearColors(),
                                 modifier = Modifier.bounceClick(pressedScale = 0.97f, hapticSnap = true) { openAlbum = albumName }
                             )

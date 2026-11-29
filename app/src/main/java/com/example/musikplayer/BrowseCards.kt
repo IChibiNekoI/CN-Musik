@@ -169,6 +169,49 @@ internal fun GridTile(
 
 /* ---------- Suche: Albenzeile, Karten, Überschriften ---------- */
 
+/** Erscheinungsjahr eines Albums: das früheste Jahr aus den Tags der Titel, 0 = unbekannt */
+internal fun albumYearOf(songs: List<Song>): Int = songs.map { it.year }.filter { it > 0 }.minOrNull() ?: 0
+
+/** Cover mit der Jahresplakette oben rechts, wie auf den Albumkarten der Startseite (Rasteransicht der Alben) */
+@Composable
+internal fun AlbumCoverWithYear(songs: List<Song>, size: Dp) {
+    val year = remember(songs) { albumYearOf(songs) }
+    val corner = 12.dp   // gleiche Rundung wie das Cover selbst
+    Box(Modifier.size(size).clip(RoundedCornerShape(corner))) {
+        Cover(songs.first(), size, corner = corner)
+        if (year > 0) {
+            Box(
+                Modifier
+                    .align(Alignment.TopEnd)
+                    .clip(RoundedCornerShape(bottomStart = 12.dp))
+                    .background(MaterialTheme.colorScheme.surfaceContainerHigh)
+                    .padding(horizontal = 9.dp, vertical = 3.dp)
+            ) {
+                Text(
+                    year.toString(),
+                    style = MaterialTheme.typography.labelSmall,
+                    fontWeight = FontWeight.Bold,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
+            }
+        }
+    }
+}
+
+/** Jahr rechts in der Listenzeile eines Albums, ohne Jahr entfällt es */
+internal fun albumYearTrailing(songs: List<Song>): (@Composable () -> Unit)? {
+    val year = albumYearOf(songs)
+    if (year <= 0) return null
+    return {
+        Text(
+            year.toString(),
+            style = MaterialTheme.typography.labelMedium,
+            fontWeight = FontWeight.Bold,
+            color = MaterialTheme.colorScheme.onSurfaceVariant
+        )
+    }
+}
+
 /** Albumkarte der Suche: Cover mit Jahr oben rechts und Abspielen-Taste unten rechts, darunter Titel, Künstler, Titelzahl und Laufzeit */
 @Composable
 internal fun SearchAlbumCard(
@@ -179,7 +222,7 @@ internal fun SearchAlbumCard(
     modifier: Modifier = Modifier
 ) {
     val first = songs.first()
-    val year = remember(songs) { songs.map { it.year }.filter { it > 0 }.minOrNull() ?: 0 }
+    val year = remember(songs) { albumYearOf(songs) }
     val card = MaterialTheme.colorScheme.surfaceContainerHigh
     val side = 128.dp
     Column(
@@ -319,7 +362,7 @@ internal fun AlbumCollection(
                     subtitle = albumArtistOf(list),
                     detail = trackMetaOf(list),
                     onClick = { onOpen(albumName) },
-                    cover = { w -> Cover(list.first(), w) }
+                    cover = { w -> AlbumCoverWithYear(list, w) }
                 )
             }
         }
@@ -339,6 +382,7 @@ internal fun AlbumCollection(
                         }
                     },
                     leadingContent = { Cover(list.first(), 56.dp) },
+                    trailingContent = albumYearTrailing(list),
                     colors = clearColors(),
                     modifier = Modifier.bounceClick(pressedScale = 0.97f, hapticSnap = true) { onOpen(albumName) }
                 )
