@@ -25,7 +25,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.BlurEffect
 import androidx.compose.ui.graphics.TileMode
-import androidx.compose.ui.draw.drawWithContent
+import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
@@ -45,6 +45,8 @@ import kotlinx.coroutines.withContext
 /** Wie stark die Seite hinter dem Player bei ganz geöffnetem Player verwischt (Radius) und abgedunkelt (0..1) ist */
 private val PLAYER_BEHIND_BLUR = 18.dp
 private const val PLAYER_BEHIND_DIM = 0.45f
+/** Um wie viel die Seite hinter dem Player bei ganz geöffnetem Player kleiner wird (0,03 = 3 %) */
+private const val PLAYER_BEHIND_SHRINK = 0.03f
 
 /** Stärke des Miniplayer-Bounces beim Landen des Players (Anteil der Höhe). Das ist die Obergrenze, die bei schnellem Schließen erreicht wird. */
 private const val MINI_BOUNCE_MAX = 0.035f
@@ -484,19 +486,17 @@ fun MusikApp(
         // Bei "Menü-Design einheitlich" (und Unschärfe) liegt das verschwommene Cover hinter der Hauptseite
         LibraryBackdrop()
         Scaffold(
-            // Beim Aufziehen des Players wird die Seite dahinter mit dem Fortschritt immer unschärfer und dunkler
+            // Beim Aufziehen des Players wird die Seite dahinter mit dem Fortschritt kleiner, unschärfer (und dunkler, siehe unten)
             modifier = Modifier
                 .graphicsLayer {
                     val p = sheetMotion.progress.value
+                    val s = 1f - PLAYER_BEHIND_SHRINK * p
+                    scaleX = s
+                    scaleY = s
                     renderEffect = if (p > 0.01f) {
                         val r = PLAYER_BEHIND_BLUR.toPx() * p
                         BlurEffect(r, r, TileMode.Clamp)
                     } else null
-                }
-                .drawWithContent {
-                    drawContent()
-                    val p = sheetMotion.progress.value
-                    if (p > 0.01f) drawRect(Color.Black.copy(alpha = PLAYER_BEHIND_DIM * p))
                 },
             containerColor = if (MenuBackdrop.active) androidx.compose.ui.graphics.Color.Transparent
             else MaterialTheme.colorScheme.background,
@@ -611,6 +611,15 @@ fun MusikApp(
             )
         }
         BackHandler(enabled = statsOpen) { statsOpen = false }
+        // Abdunkeln über der ganzen Seite (auch an den Rändern, die durch das Verkleinern frei werden); fängt keine Berührungen ab
+        Box(
+            Modifier
+                .fillMaxSize()
+                .drawBehind {
+                    val p = sheetMotion.progress.value
+                    if (p > 0.01f) drawRect(Color.Black.copy(alpha = PLAYER_BEHIND_DIM * p))
+                }
+        )
         if (current != null && controller != null) {
             Box(
                 Modifier
