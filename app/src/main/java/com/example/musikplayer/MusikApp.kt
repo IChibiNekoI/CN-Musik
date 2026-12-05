@@ -23,6 +23,9 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.BlurEffect
+import androidx.compose.ui.graphics.TileMode
+import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
@@ -38,6 +41,10 @@ import androidx.media3.common.MediaItem
 import androidx.media3.common.Player
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
+
+/** Wie stark die Seite hinter dem Player bei ganz geöffnetem Player verwischt (Radius) und abgedunkelt (0..1) ist */
+private val PLAYER_BEHIND_BLUR = 18.dp
+private const val PLAYER_BEHIND_DIM = 0.45f
 
 /** Stärke des Miniplayer-Bounces beim Landen des Players (Anteil der Höhe). Das ist die Obergrenze, die bei schnellem Schließen erreicht wird. */
 private const val MINI_BOUNCE_MAX = 0.035f
@@ -477,6 +484,20 @@ fun MusikApp(
         // Bei "Menü-Design einheitlich" (und Unschärfe) liegt das verschwommene Cover hinter der Hauptseite
         LibraryBackdrop()
         Scaffold(
+            // Beim Aufziehen des Players wird die Seite dahinter mit dem Fortschritt immer unschärfer und dunkler
+            modifier = Modifier
+                .graphicsLayer {
+                    val p = sheetMotion.progress.value
+                    renderEffect = if (p > 0.01f) {
+                        val r = PLAYER_BEHIND_BLUR.toPx() * p
+                        BlurEffect(r, r, TileMode.Clamp)
+                    } else null
+                }
+                .drawWithContent {
+                    drawContent()
+                    val p = sheetMotion.progress.value
+                    if (p > 0.01f) drawRect(Color.Black.copy(alpha = PLAYER_BEHIND_DIM * p))
+                },
             containerColor = if (MenuBackdrop.active) androidx.compose.ui.graphics.Color.Transparent
             else MaterialTheme.colorScheme.background,
             // Ausdrücklich setzen: Bei durchsichtigem Hintergrund wüsste Scaffold sonst keine Textfarbe und fiele auf
