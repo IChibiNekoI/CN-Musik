@@ -129,7 +129,10 @@ private fun writeTagValues(
             }
             good
         } ?: false
-        if (ok) rescanFile(ctx, song, coverChanged = cover != null)
+        if (ok) {
+            rememberTagsNow(ctx, song)   // die Liste zeigt die neuen Tags sofort, unabhängig vom Android-Scan
+            rescanFile(ctx, song, coverChanged = cover != null)
+        }
         WriteOutcome(ok)
     } catch (e: SecurityException) {
         WriteOutcome(false, e)

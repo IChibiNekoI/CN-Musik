@@ -20,6 +20,7 @@ import kotlinx.coroutines.suspendCancellableCoroutine
 import kotlinx.coroutines.withContext
 import kotlinx.coroutines.withTimeoutOrNull
 import org.json.JSONObject
+import com.kyant.taglib.TagLib
 
 fun sortSongs(list: List<Song>, mode: SortMode): List<Song> = when (mode) {
     SortMode.DATE -> list.sortedByDescending { it.dateAdded }
@@ -91,7 +92,8 @@ suspend fun rescanChanged(ctx: Context, force: Boolean): Int = withContext(Dispa
 private class TagInfo(
     val mtime: Long, val size: Long,
     val title: String?, val artist: String?, val album: String?, val track: Int,
-    val albumArtist: String? = null
+    val albumArtist: String? = null,
+    val year: Int = 0
 )
 
 private fun readTagCache(ctx: Context): MutableMap<Long, TagInfo> {
@@ -107,7 +109,8 @@ private fun readTagCache(ctx: Context): MutableMap<Long, TagInfo> {
                 e.optString("a").ifEmpty { null },
                 e.optString("b").ifEmpty { null },
                 e.optInt("n", 0),
-                e.optString("aa").ifEmpty { null }
+                e.optString("aa").ifEmpty { null },
+                e.optInt("y", 0)
             )
         }
     } catch (e: Exception) {
@@ -123,13 +126,47 @@ private fun writeTagCache(ctx: Context, cache: Map<Long, TagInfo>) {
             id.toString(),
             JSONObject().put("m", t.mtime).put("s", t.size)
                 .put("t", t.title ?: "").put("a", t.artist ?: "").put("b", t.album ?: "")
-                .put("n", t.track).put("aa", t.albumArtist ?: "")
+                .put("n", t.track).put("aa", t.albumArtist ?: "").put("y", t.year)
         )
     }
     prefs(ctx).edit().putString("tag_cache", o.toString()).apply()
 }
 
+/** Erste vier Ziffern eines Datums ("2025-03-01" -> 2025), sonst 0. */
+private fun yearOf(s: String?): Int {
+    val m = Regex("(\\d{4})").find(s ?: "") ?: return 0
+    return m.groupValues[1].toIntOrNull() ?: 0
+}
+
+/**
+ * Liest die Tags mit TagLib, wie der Tag-Editor. TagLib versteht mehr Formate und Schreibweisen als Androids eigener
+ * Leser (MediaStore und MediaMetadataRetriever nutzen denselben): Dort fehlen sonst manchmal Künstler oder Album,
+ * obwohl andere Player sie anzeigen. null = Datei nicht lesbar oder ohne Tags, dann gilt der Rückfall.
+ */
+private fun readTagsWithTagLib(ctx: Context, uri: Uri, mtime: Long, size: Long): TagInfo? = try {
+    ctx.contentResolver.openFileDescriptor(uri, "r")?.use { pfd ->
+        val md = TagLib.getMetadata(pfd.dup().detachFd()) ?: return@use null
+        val pm = md.propertyMap
+        fun g(key: String): String? = pm[key]?.firstOrNull()?.trim()?.takeIf { it.isNotEmpty() }
+        val track = g("TRACKNUMBER")?.substringBefore('/')?.trim()?.toIntOrNull() ?: 0
+        val disc = g("DISCNUMBER")?.substringBefore('/')?.trim()?.toIntOrNull() ?: 0
+        val albumArtist = g("ALBUMARTIST")
+        val tags = TagInfo(
+            mtime, size,
+            g("TITLE"), g("ARTIST") ?: albumArtist, g("ALBUM"),
+            if (disc > 0 && track > 0) disc * 1000 + track else track,
+            albumArtist,
+            yearOf(g("DATE") ?: g("YEAR"))
+        )
+        // Nichts Brauchbares gefunden: dem Rückfall überlassen
+        if (tags.title == null && tags.artist == null && tags.album == null && tags.track == 0) null else tags
+    }
+} catch (e: Exception) {
+    null
+}
+
 private fun readTags(ctx: Context, uri: Uri, mtime: Long, size: Long): TagInfo {
+    readTagsWithTagLib(ctx, uri, mtime, size)?.let { return it }
     val r = MediaMetadataRetriever()
     return try {
         r.setDataSource(ctx, uri)
@@ -144,7 +181,8 @@ private fun readTags(ctx: Context, uri: Uri, mtime: Long, size: Long): TagInfo {
             g(MediaMetadataRetriever.METADATA_KEY_ARTIST) ?: g(MediaMetadataRetriever.METADATA_KEY_ALBUMARTIST),
             g(MediaMetadataRetriever.METADATA_KEY_ALBUM),
             if (disc > 0 && track > 0) disc * 1000 + track else track,
-            g(MediaMetadataRetriever.METADATA_KEY_ALBUMARTIST)
+            g(MediaMetadataRetriever.METADATA_KEY_ALBUMARTIST),
+            yearOf(g(MediaMetadataRetriever.METADATA_KEY_YEAR))
         )
     } catch (e: Exception) {
         TagInfo(mtime, size, null, null, null, 0)
@@ -159,6 +197,26 @@ private fun readTags(ctx: Context, uri: Uri, mtime: Long, size: Long): TagInfo {
  * force = true liest alle Dateien direkt. Ergebnisse werden zwischengespeichert.
  * cacheOnly = true wendet nur den Zwischenspeicher an und liest keine Dateien (schnell, für die erste Anzeige).
  */
+/** Fehlen in der Android-Datenbank Künstler oder Album? (Sie schreibt dann "<unknown>" oder nichts hinein.) */
+private fun mediaStoreLacksTags(s: Song): Boolean {
+    fun missing(v: String) = v.isBlank() || v.equals("<unknown>", ignoreCase = true) || v == str(R.string.unknown)
+    return missing(s.artist) || missing(s.album)
+}
+
+/**
+ * Liest die Tags einer Datei sofort neu und merkt sie zu ihrem jetzigen Stand. Nach dem Speichern im Tag-Editor zeigt
+ * die Liste damit sofort die neuen Werte, auch wenn Android die Datei noch nicht (oder anders) eingelesen hat.
+ */
+fun rememberTagsNow(ctx: Context, song: Song) {
+    try {
+        val info = statAudio(ctx, song.uri, audioPathOf(ctx, song.uri)) ?: return
+        val cache = readTagCache(ctx)
+        cache[song.id] = readTags(ctx, song.uri, info.modifiedMs, info.size)
+        writeTagCache(ctx, cache)
+    } catch (e: Exception) {
+    }
+}
+
 suspend fun refreshTagsFromFiles(
     ctx: Context,
     songs: List<Song>,
@@ -199,6 +257,10 @@ suspend fun refreshTagsFromFiles(
                 // Datei neuer oder anders groß als beim letzten Android-Scan: Datenbank ist veraltet
                 mtime / 1000 > m.second + 1 || size != m.third ->
                     readTags(ctx, s.uri, mtime, size).also { cache[s.id] = it; cacheChanged = true }
+                // Android kennt Künstler oder Album nicht ("<unknown>"), obwohl die Datei sie haben kann: einmal direkt lesen
+                // (das Ergebnis wird zum Stand der Datei gemerkt, es wird also nicht bei jedem Start neu gelesen)
+                mediaStoreLacksTags(s) ->
+                    readTags(ctx, s.uri, mtime, size).also { cache[s.id] = it; cacheChanged = true }
                 else -> null
             }
             val base = s.copy(dateModified = mtime / 1000, size = size)
@@ -207,7 +269,8 @@ suspend fun refreshTagsFromFiles(
                 artist = tags.artist ?: s.artist,
                 album = tags.album ?: s.album,
                 albumArtist = tags.albumArtist ?: s.albumArtist,
-                track = if (tags.track > 0) tags.track else s.track
+                track = if (tags.track > 0) tags.track else s.track,
+                year = if (tags.year > 0) tags.year else s.year
             )
         }
         if (cacheChanged) writeTagCache(ctx, cache)
