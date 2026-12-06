@@ -96,9 +96,21 @@ private class TagInfo(
     val year: Int = 0
 )
 
+/**
+ * Version des Tag-Zwischenspeichers. Alte Einträge stammen vom schwächeren Leser (Android statt TagLib) und enthalten
+ * für manche Dateien leere Tags, die zum Stand der Datei "passten" und deshalb nie neu gelesen worden wären.
+ * Beim Wechsel der Version wird der Zwischenspeicher einmal geleert; die Dateien werden dann bei Bedarf neu gelesen.
+ */
+private const val TAG_CACHE_VERSION = 2
+
 private fun readTagCache(ctx: Context): MutableMap<Long, TagInfo> {
     val out = HashMap<Long, TagInfo>()
-    val raw = prefs(ctx).getString("tag_cache", null) ?: return out
+    val p = prefs(ctx)
+    if (p.getInt("tag_cache_version", 1) < TAG_CACHE_VERSION) {
+        p.edit().remove("tag_cache").putInt("tag_cache_version", TAG_CACHE_VERSION).apply()
+        return out
+    }
+    val raw = p.getString("tag_cache", null) ?: return out
     try {
         val o = JSONObject(raw)
         for (k in o.keys()) {
