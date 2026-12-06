@@ -98,6 +98,7 @@ fun LibraryScreen(
     mixExcluded: Set<Long> = emptySet(),             // aus der Warteschlange entfernt: bleiben vorerst aus dem Mix
     onMixPlayed: (List<Song>) -> Unit = {},          // der Mix wurde gestartet (für das Merken von Entfernungen)
     onShufflePlay: (List<Song>) -> Unit = {},        // Zufallswiedergabe einer Playlist (Zufall und Alle wiederholen nur vorübergehend)
+    onPlayAlbum: ((List<Song>) -> Unit)? = null,     // Play-Taste eines Albums: ab dem ersten Titel, Alle wiederholen nur vorübergehend
     onToggleFavorite: (Song) -> Unit = {},
     onHideSong: ((Song) -> Unit)? = null,
     hiddenIds: Set<Long> = emptySet(),   // nur im Titel-Tab ausgeblendet, überall sonst weiter sichtbar
@@ -613,7 +614,10 @@ fun LibraryScreen(
                     onBack = { searchAlbum = null },
                     // Rechts: Album abspielen und Zufallswiedergabe
                     action = if (ordered.isNotEmpty()) {
-                        albumHeaderActions(onPlay = { onPlay(ordered, 0) }, onShuffle = { onShufflePlay(ordered) })
+                        albumHeaderActions(
+                            onPlay = { if (onPlayAlbum != null) onPlayAlbum(ordered) else onPlay(ordered, 0) },
+                            onShuffle = { onShufflePlay(ordered) }
+                        )
                     } else null
                 )
                 HapticLazyColumn(Modifier.weight(1f), contentPadding = PaddingValues(bottom = bottomSpace)) {
@@ -887,7 +891,10 @@ fun LibraryScreen(
                         onBack = { closeAlbum() },
                         // Rechts: Album abspielen und Zufallswiedergabe, im Stil der Playlist
                         action = if (ordered.isNotEmpty()) {
-                            albumHeaderActions(onPlay = { onPlay(ordered, 0) }, onShuffle = { onShufflePlay(ordered) })
+                            albumHeaderActions(
+                            onPlay = { if (onPlayAlbum != null) onPlayAlbum(ordered) else onPlay(ordered, 0) },
+                            onShuffle = { onShufflePlay(ordered) }
+                        )
                         } else null
                     )
                     HapticLazyColumn(Modifier.weight(1f), contentPadding = PaddingValues(bottom = bottomSpace), state = albumDetailState) {

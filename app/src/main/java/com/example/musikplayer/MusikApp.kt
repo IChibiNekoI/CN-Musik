@@ -565,6 +565,21 @@ fun MusikApp(
                             c.play()
                         }
                     },
+                    onPlayAlbum = { list ->
+                        // Album abspielen: ab dem ersten Titel, Alle wiederholen nur vorübergehend (wird nicht gespeichert).
+                        // Es endet, sobald etwas anderes gestartet wird; dann gilt wieder die gespeicherte Wiederholung.
+                        mixQueueIds = emptySet()
+                        endTempProfile()
+                        switchProfile(false)
+                        tempProfile = true   // zuerst: ab jetzt speichern die Player-Listener nichts mehr
+                        controller?.let { c ->
+                            SkipDirection.dir = 1
+                            if (c.repeatMode != Player.REPEAT_MODE_ALL) c.repeatMode = Player.REPEAT_MODE_ALL
+                            c.setMediaItems(toMediaItems(list), 0, 0L)
+                            c.prepare()
+                            c.play()
+                        }
+                    },
                     onToggleFavorite = toggleFavorite,
                     onHideSong = hideSong,
                     hiddenIds = hidden,
