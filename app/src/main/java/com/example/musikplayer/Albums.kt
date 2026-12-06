@@ -40,11 +40,53 @@ fun albumKeyOf(s: Song): String {
  * Titel auf viele Künstler (Compilation), steht "Verschiedene Interpreten" da. Ein einzelnes "feat." kippt das nicht.
  */
 fun albumArtistOf(list: List<Song>): String {
-    val tagged = list.firstOrNull { cleanAlbumArtist(it.albumArtist).isNotEmpty() }?.albumArtist?.trim()
-    if (tagged != null) return tagged
+    val taggedAll = list.map { it.albumArtist.trim() }.filter { cleanAlbumArtist(it).isNotEmpty() }
+    // Hat jeder Titel einen anderen Albuminterpreten (zusammengefasste Sammlung wie ein Soundtrack), ist es ein Sammelalbum
+    if (taggedAll.map { albumNorm(it) }.toSet().size > 1) return str(R.string.various_artists)
+    if (taggedAll.isNotEmpty()) return taggedAll.first()
     val counts = list.groupingBy { it.artist }.eachCount()
     val top = counts.maxByOrNull { it.value } ?: return ""
     return if (top.value * 2 >= list.size) top.key else str(R.string.various_artists)
+}
+
+/**
+ * Fasst Gruppen zusammen, die nur getrennt wurden, weil jeder Titel einen anderen Albuminterpreten im Tag hat
+ * (Soundtracks und Sammlungen: dasselbe Album, aber pro Titel der jeweilige Künstler). Gleichnamige Gruppen mit
+ * Albuminterpret gehören zusammen, solange sich ihre Tracknummern nicht überschneiden: Zwei echte Alben mit gleichem
+ * Namen ("Greatest Hits" von Queen und von ABBA) beginnen beide bei Titel 1 und bleiben deshalb getrennt.
+ * Fehlen die Tracknummern, werden die Gruppen nur zusammengefasst, wenn sie im selben Ordner liegen.
+ */
+private fun mergeSplitAlbums(groups: List<List<Song>>): List<List<Song>> {
+    class Cluster(val songs: ArrayList<Song>, val numbers: HashSet<Int>, val folders: HashSet<String>)
+    val result = ArrayList<List<Song>>(groups.size)
+    val byName = LinkedHashMap<String, MutableList<List<Song>>>()
+    for (g in groups) {
+        val first = g.first()
+        val name = albumNorm(first.album)
+        if (name.isEmpty() || cleanAlbumArtist(first.albumArtist).isEmpty()) result += g
+        else byName.getOrPut(name) { ArrayList() }.add(g)
+    }
+    for (same in byName.values) {
+        if (same.size == 1) { result += same[0]; continue }
+        val clusters = ArrayList<Cluster>()
+        for (g in same.sortedByDescending { it.size }) {
+            val nums = g.map { it.track }.filter { it > 0 }
+            val folders = g.map { albumFolderOf(it.folder) }.toSet()
+            val target = clusters.firstOrNull { c ->
+                nums.none { it in c.numbers } &&
+                    ((nums.isNotEmpty() && c.numbers.isNotEmpty()) || folders.any { it in c.folders })
+            }
+            if (target != null) {
+                target.songs += g
+                target.numbers += nums
+                target.folders += folders
+            } else {
+                clusters += Cluster(ArrayList(g), HashSet(nums), HashSet(folders))
+            }
+        }
+        for (c in clusters) result += c.songs
+    }
+    return result
 }
 
 /**
@@ -54,7 +96,7 @@ fun albumArtistOf(list: List<Song>): String {
  */
 fun groupAlbums(songs: List<Song>): List<Pair<String, List<Song>>> {
     val unknown = str(R.string.unknown_album)
-    val groups = songs.groupBy { albumKeyOf(it) }.values.toList()
+    val groups = mergeSplitAlbums(songs.groupBy { albumKeyOf(it) }.values.toList())
     fun nameOf(g: List<Song>) = g.first().album.trim().ifBlank { unknown }
     val sameName = groups.groupBy { nameOf(it).lowercase(Locale.ROOT) }
     val used = HashSet<String>()
