@@ -37,7 +37,7 @@ object Backup {
     /** Zwischenspeicher und Laufzeit-Zustand: werden nicht gesichert (entstehen von selbst neu) */
     private val SKIP = setOf(
         "tag_cache", "last_scan", "q_ids", "q_index", "cover_seed_h", "cover_seed_s", "cover_seed_n",
-        "play_counts", "mix_active"
+        "play_counts", "mix_active", "tag_cache_version", "home_top_cache"
     )
 
     /** Persönliches Hörprofil: nur im Backup, wenn gewünscht; Wiederherstellen ersetzt es nur, wenn das Backup es enthält */
@@ -58,7 +58,7 @@ object Backup {
     private val PREF_TYPES: Map<String, String> =
         listOf(
             "audio_info", "auto_gain", "cover_shadow", "fox_unlocked", "haptics", "header_logo", "menu_unified",
-            "mix_shuffle", "show_home", "show_output_device", "show_song_duration", "shuffle", "swipe_header", "thin_progress", "wave_progress"
+            "mix_shuffle", "player_particles", "show_home", "show_output_device", "show_song_duration", "shuffle", "swipe_header", "thin_progress", "wave_progress"
         ).associateWith { "b" } +
             listOf("mix_repeat", "most_played_range", "repeat").associateWith { "i" } +
             listOf("mix_order_seed", "mix_seed", "q_pos").associateWith { "l" } +
