@@ -955,7 +955,7 @@ fun LibraryScreen(
                     ReorderableGrid(
                         items = playlists,
                         itemKey = { it.id },
-                        onReorder = { onPlaylistsChange(it) },
+                        onReorder = { onPlaylistsChange(reorderPlaylists(latestPlaylists, it)) },
                         columns = GridCells.Fixed(playlistStyle.cols),
                         modifier = Modifier.weight(1f),
                         gridState = playlistsGridState,
@@ -983,7 +983,7 @@ fun LibraryScreen(
                             menu = { playlistMenu(p, covers, true) },
                             modifier = itemMod
                                 .playlistFx(appear = p.id !in knownPlaylistIds, removing = p.id in removingIds),
-                            cover = { w -> PlaylistCover(covers, w, custom = p.cover) }
+                            cover = { w -> PlaylistCover(covers, w, custom = latestPlaylists.firstOrNull { it.id == p.id }?.cover ?: p.cover) }
                         )
                     }
                 } else if (pl == null) {
@@ -991,7 +991,7 @@ fun LibraryScreen(
                     ReorderableList(
                         items = playlists,
                         itemKey = { it.id },
-                        onReorder = { onPlaylistsChange(it) },
+                        onReorder = { onPlaylistsChange(reorderPlaylists(latestPlaylists, it)) },
                         modifier = Modifier.weight(1f),
                         contentPadding = PaddingValues(bottom = bottomSpace),
                         listState = playlistsListState,
@@ -1015,7 +1015,7 @@ fun LibraryScreen(
                             },
                             supportingContent = { Text(playlistMeta(p.songIds, byId)) },
                             leadingContent = {
-                                PlaylistCover(listCovers, 56.dp, custom = p.cover)
+                                PlaylistCover(listCovers, 56.dp, custom = latestPlaylists.firstOrNull { it.id == p.id }?.cover ?: p.cover)
                             },
                             trailingContent = { playlistMenu(p, listCovers, false) },
                             colors = clearColors(),

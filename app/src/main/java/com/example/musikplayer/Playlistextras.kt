@@ -104,3 +104,14 @@ fun buildM3u(songs: List<Song>): String {
     }
     return sb.toString()
 }
+
+/**
+ * Übernimmt nur die neue Reihenfolge. Name, Titel und eigenes Bild jeder Playlist kommen immer aus dem aktuellen Stand
+ * ([current]), nie aus einer Kopie, die beim Ziehen gehalten wurde. So kann Verschieben das Bild nicht zurücksetzen.
+ */
+fun reorderPlaylists(current: List<Playlist>, reordered: List<Playlist>): List<Playlist> {
+    val byId = current.associateBy { it.id }
+    val result = reordered.mapNotNull { byId[it.id] }
+    // Nichts darf verloren gehen: fehlt etwas, bleibt es am Ende erhalten
+    return result + current.filter { c -> result.none { it.id == c.id } }
+}
