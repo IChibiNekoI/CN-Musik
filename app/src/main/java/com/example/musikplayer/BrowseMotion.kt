@@ -97,6 +97,13 @@ internal fun AnimatedContentTransitionScope<SearchView>.searchPushPop(): Content
     return (enter togetherWith exit) using SizeTransform(clip = false)
 }
 
+/**
+ * Titel und Interpret beim Titelwechsel: der alte Text blendet schnell aus, der neue danach ein.
+ * Endet zusammen mit dem Cover-Übergang (MEDIUM), statt hart umzuspringen.
+ */
+internal fun <S> AnimatedContentTransitionScope<S>.textSwap(): ContentTransform =
+    (fadeIn(tween(Motion.MEDIUM - 40, delayMillis = 40)) togetherWith fadeOut(tween(Motion.FAST))) using SizeTransform(clip = false)
+
 /** Wischgeste auf der Kopfzeile: senkrechtes Wischen; hoch = onUp, runter = onDown (erst beim Loslassen) */
 internal fun Modifier.headerSwipe(onUp: () -> Unit, onDown: () -> Unit): Modifier = composed {
     val up by rememberUpdatedState(onUp)

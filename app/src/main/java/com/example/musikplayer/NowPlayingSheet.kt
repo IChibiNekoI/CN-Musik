@@ -600,7 +600,12 @@ private fun NowPlayingSheetContent(
                                     (slideOutHorizontally(
                                         animationSpec = tween(Motion.MEDIUM, easing = Motion.Ease),
                                         targetOffsetX = { -dir * slidePx }
-                                    ) + fadeOut(tween(Motion.FAST))) using SizeTransform(clip = false)
+                                    ) + fadeOut(
+                                        // Das alte Cover bleibt zuerst voll sichtbar unter dem einblendenden neuen und blendet erst
+                                        // am Ende aus (Ende unverändert: MEDIUM). Blenden beide gleichzeitig aus und ein, scheint
+                                        // der Untergrund dazwischen durch: Das Cover wird kurz blass und es wirkt wie ein Flackern.
+                                        tween(Motion.FAST, delayMillis = Motion.MEDIUM - Motion.FAST)
+                                    )) using SizeTransform(clip = false)
                             },
                             label = "cover"
                         ) { s ->
@@ -636,14 +641,21 @@ private fun NowPlayingSheetContent(
                         Modifier.fillMaxWidth().reveal({ open.value }, 0.35f, 0.85f),
                         verticalAlignment = Alignment.CenterVertically
                     ) {
-                        Text(
-                            song.title,
+                        AnimatedContent(
+                            targetState = song.title,
                             modifier = Modifier.weight(1f),
-                            style = MaterialTheme.typography.headlineSmall,
-                            textAlign = TextAlign.Start,
-                            maxLines = 1,
-                            overflow = TextOverflow.Ellipsis
-                        )
+                            transitionSpec = { textSwap() },
+                            label = "title"
+                        ) { t ->
+                            Text(
+                                t,
+                                modifier = Modifier.fillMaxWidth(),
+                                style = MaterialTheme.typography.headlineSmall,
+                                textAlign = TextAlign.Start,
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis
+                            )
+                        }
                         // 6 dp nach rechts: das Herz schließt bündig mit dem Cover ab
                         FavoriteButton(
                             isFavorite = isFavorite,
@@ -651,15 +663,22 @@ private fun NowPlayingSheetContent(
                             modifier = Modifier.size(40.dp).offset(x = 6.dp)
                         )
                     }
-                    Text(
-                        song.artist,
+                    AnimatedContent(
+                        targetState = song.artist,
                         modifier = Modifier.fillMaxWidth().reveal({ open.value }, 0.40f, 0.88f),
-                        style = MaterialTheme.typography.bodyLarge,
-                        textAlign = TextAlign.Start,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis
-                    )
+                        transitionSpec = { textSwap() },
+                        label = "artist"
+                    ) { a ->
+                        Text(
+                            a,
+                            modifier = Modifier.fillMaxWidth(),
+                            style = MaterialTheme.typography.bodyLarge,
+                            textAlign = TextAlign.Start,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis
+                        )
+                    }
                     }
                 }
                 val progressBlock: @Composable () -> Unit = {

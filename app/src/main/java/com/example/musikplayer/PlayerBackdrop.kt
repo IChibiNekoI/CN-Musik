@@ -3,7 +3,6 @@ package com.example.musikplayer
 import android.content.Context
 import android.graphics.Bitmap
 import android.util.LruCache
-import androidx.compose.animation.Crossfade
 import androidx.compose.foundation.Image
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.FilterQuality
@@ -21,6 +20,7 @@ import androidx.compose.animation.core.tween
 import kotlinx.coroutines.withContext
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.animation.core.AnimationVector1D
+import kotlinx.coroutines.launch
 
 /**
  * Hintergrund des Players.
@@ -50,8 +50,12 @@ fun PlayerBackdrop(song: Song, mode: PlayerBackground, open: Animatable<Float, A
     } else {
         val ctx = LocalContext.current
         val ver = TagEvents.coverVersions[song.id] ?: 0
-        val blurred by produceState<Bitmap?>(null, song.id, ver) {
-            value = loadBlurredBackdrop(ctx, song)
+        // Das bisherige Bild bleibt stehen, bis das neue geladen ist. (produceState mit song.id als Schlüssel setzte den
+        // Wert beim Titelwechsel kurz auf null zurück: das alte Bild war weg, das neue noch nicht da, der Hintergrund
+        // blitzte dunkel auf.) Hat der neue Titel kein Cover, kommt null erst nach dem Laden und das Bild blendet aus.
+        var blurred by remember { mutableStateOf<Bitmap?>(null) }
+        LaunchedEffect(song.id, ver) {
+            blurred = loadBlurredBackdrop(ctx, song)
         }
         Box(Modifier.fillMaxSize().then(fade)) {
             SoftCoverImage(blurred, Modifier.fillMaxSize())
@@ -69,47 +73,66 @@ fun PlayerBackdrop(song: Song, mode: PlayerBackground, open: Animatable<Float, A
     }
 }
 
+/** Eine Ebene des Überblendens: ein Bild mit eigener Deckkraft */
+private class BackdropLayer(val bitmap: Bitmap, startAlpha: Float) {
+    val alpha = Animatable(startAlpha)
+    var out by mutableStateOf(false)
+}
+
 /**
- * Zeigt ein Bild und blendet bei einem neuen Bild weich über: das alte bleibt voll sichtbar darunter,
+ * Zeigt ein Bild und blendet bei einem neuen Bild weich über: die alten Bilder bleiben voll sichtbar darunter,
  * das neue erscheint darüber und "setzt sich" dabei leicht (kleine Zoom-Bewegung).
  * Kein Durchscheinen des Untergrunds wie beim normalen Crossfade.
+ *
+ * Jedes Bild ist eine eigene Ebene mit eigener Deckkraft. Kommt mitten im Überblenden schon das nächste Bild
+ * (schnelles Weiterschalten), läuft das laufende Einblenden ungestört zu Ende und das neue legt sich darüber:
+ * nichts springt, nichts verschwindet kurz. Ist die oberste Ebene ganz sichtbar, werden die darunter entfernt.
+ * Ohne neues Bild (null, z. B. Unschärfe aus) blenden alle Ebenen aus.
  */
 @Composable
 fun SoftCoverImage(bitmap: Bitmap?, modifier: Modifier = Modifier) {
-    var below by remember { mutableStateOf<Bitmap?>(null) }
-    var top by remember { mutableStateOf(bitmap) }
-    val a = remember { Animatable(1f) }
+    val scope = rememberCoroutineScope()
+    val layers = remember {
+        mutableStateListOf<BackdropLayer>().also { if (bitmap != null) it.add(BackdropLayer(bitmap, 1f)) }
+    }
     LaunchedEffect(bitmap) {
-        if (bitmap === top) return@LaunchedEffect
-        below = top
-        top = bitmap
-        a.snapTo(0f)
-        a.animateTo(1f, tween(Motion.COLOR, easing = Motion.Ease))
-        below = null
+        if (bitmap == null) {
+            layers.toList().forEach { l ->
+                l.out = true
+                scope.launch {
+                    l.alpha.animateTo(0f, tween(Motion.COLOR, easing = Motion.Ease))
+                    layers.remove(l)
+                }
+            }
+            return@LaunchedEffect
+        }
+        val last = layers.lastOrNull()
+        if (last != null && !last.out && last.bitmap === bitmap) return@LaunchedEffect
+        val layer = BackdropLayer(bitmap, 0f)
+        layers.add(layer)
+        // In eigener Coroutine: ein weiterer Wechsel bricht dieses Einblenden nicht ab
+        scope.launch {
+            layer.alpha.animateTo(1f, tween(Motion.COLOR, easing = Motion.Ease))
+            val i = layers.indexOf(layer)
+            // alles darunter ist jetzt verdeckt
+            repeat(i.coerceAtLeast(0)) { layers.removeAt(0) }
+        }
     }
     Box(modifier) {
-        below?.let { b ->
-            Image(
-                b.asImageBitmap(), contentDescription = null,
-                modifier = Modifier.fillMaxSize().graphicsLayer {
-                    // fehlt ein neues Bild (z. B. Unschärfe aus), blendet das alte aus
-                    alpha = if (top != null) 1f else 1f - a.value
-                },
-                contentScale = ContentScale.Crop,
-                filterQuality = FilterQuality.Low
-            )
-        }
-        top?.let { t ->
-            Image(
-                t.asImageBitmap(), contentDescription = null,
-                modifier = Modifier.fillMaxSize().graphicsLayer {
-                    alpha = a.value
-                    val sc = 1.04f - 0.04f * a.value
-                    scaleX = sc; scaleY = sc
-                },
-                contentScale = ContentScale.Crop,
-                filterQuality = FilterQuality.Low
-            )
+        layers.forEach { l ->
+            key(l) {
+                Image(
+                    l.bitmap.asImageBitmap(), contentDescription = null,
+                    modifier = Modifier.fillMaxSize().graphicsLayer {
+                        alpha = l.alpha.value
+                        // nur das einblendende Bild setzt sich leicht; ausblendende bleiben in Ruhe
+                        val sc = if (l.out) 1f else 1.04f - 0.04f * l.alpha.value
+                        scaleX = sc; scaleY = sc
+                    },
+                    contentScale = ContentScale.Crop,
+                    filterQuality = FilterQuality.Low
+                )
+            }
         }
     }
 }
