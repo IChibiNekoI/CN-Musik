@@ -29,6 +29,8 @@ object CornerSettings {
     var coverShadow by mutableStateOf(false)
     /** Fortschrittsbalken im Player als Wellenform aus einzelnen Balken, optional */
     var waveProgress by mutableStateOf(false)
+    /** Fortschrittsbalken im Player halb so dick wie der normale Balken, optional (die Welle hat Vorrang) */
+    var thinProgress by mutableStateOf(false)
     /** Name des Ausgabegeräts (Lautsprecher, Kopfhörer ...) im Player zwischen den Zeiten zeigen, optional */
     var showOutputDevice by mutableStateOf(false)
     /** Dauer des Liedes im Player links neben dem Drei-Punkte-Menü zeigen, optional */
@@ -52,6 +54,7 @@ object CornerSettings {
             menuUnified = readMenuUnified(ctx)
             coverShadow = readCoverShadow(ctx)
             waveProgress = readWaveProgress(ctx)
+            thinProgress = readThinProgress(ctx)
             showOutputDevice = readShowOutputDevice(ctx)
             showSongDuration = readShowSongDuration(ctx)
             swipeHeader = readSwipeHeader(ctx)

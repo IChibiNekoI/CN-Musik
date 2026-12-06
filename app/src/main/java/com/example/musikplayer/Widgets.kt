@@ -197,7 +197,7 @@ class WidgetUpdater(private val ctx: Context, private val player: Player) {
         // Sprache steckt nicht im Zustand des Titels und erzwingt deshalb den Neuaufbau; Favoriten und
         // Fortschrittsstil erkennt der Renderer selbst an seinem Zustandsschlüssel
         if (key == "language") main.post { refresh(full = true, force = true) }
-        else if (key == "favorites" || key == "wave_progress") main.post { refresh(true) }
+        else if (key == "favorites" || key == "wave_progress" || key == "thin_progress") main.post { refresh(true) }
     }
 
     init {
@@ -323,8 +323,8 @@ object WidgetRenderer {
     private var drawnKey: String? = null
 
     /** Alles, was ein Widget außer dem Fortschritt zeigt. Ändert sich nichts davon, genügt ein Teil-Update. */
-    private fun stateKey(snap: WidgetSnapshot, ver: Int, wave: Boolean): String =
-        "${snap.songId}|${snap.title}|${snap.artist}|${snap.playing}|${snap.shuffle}|${snap.favorite}|$ver|$wave"
+    private fun stateKey(snap: WidgetSnapshot, ver: Int, wave: Boolean, thin: Boolean): String =
+        "${snap.songId}|${snap.title}|${snap.artist}|${snap.playing}|${snap.shuffle}|${snap.favorite}|$ver|$wave|$thin"
 
     /**
      * Zeichnet die Widgets. [full] bedeutet: Es kann sich etwas Sichtbares geändert haben. Voll gezeichnet wird dann aber
@@ -336,7 +336,7 @@ object WidgetRenderer {
         val mgr = AppWidgetManager.getInstance(ctx)
         val wave = readWaveProgress(ctx)
         val ver = snap.songId?.let { TagEvents.coverVersions[it] } ?: 0
-        val key = stateKey(snap, ver, wave)
+        val key = stateKey(snap, ver, wave, readThinProgress(ctx))
         val changed = key != drawnKey
         val wantFull = force || (full && changed)
         val allIds = HashSet<Int>()
@@ -478,7 +478,7 @@ object WidgetRenderer {
         val frac = if (snap.durationMs > 0L) (snap.positionMs.toFloat() / snap.durationMs).coerceIn(0f, 1f) else 0f
         rv.setImageViewBitmap(
             R.id.progress,
-            progressBitmap(wPx, hPx, frac, wave, snap.songId ?: 0L, a.palette.onSurface, d)
+            progressBitmap(wPx, hPx, frac, wave, readThinProgress(ctx), snap.songId ?: 0L, a.palette.onSurface, d)
         )
         rv.setTextViewText(R.id.time_cur, fmt(snap.positionMs))
         rv.setTextViewText(R.id.time_total, fmt(snap.durationMs))
@@ -508,7 +508,7 @@ object WidgetRenderer {
     private fun withAlpha(color: Int, alpha: Float): Int =
         Color.argb((alpha * 255f).roundToInt().coerceIn(0, 255), Color.red(color), Color.green(color), Color.blue(color))
 
-    private fun progressBitmap(w: Int, h: Int, frac: Float, wave: Boolean, seed: Long, base: Int, d: Float): Bitmap {
+    private fun progressBitmap(w: Int, h: Int, frac: Float, wave: Boolean, thin: Boolean, seed: Long, base: Int, d: Float): Bitmap {
         val bmp = Bitmap.createBitmap(w, h, Bitmap.Config.ARGB_8888)
         val c = Canvas(bmp)
         val track = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = withAlpha(base, 0.22f) }
@@ -529,7 +529,7 @@ object WidgetRenderer {
             }
         } else {
             // Runder Balken: Füllung beginnt mit einer kleinen Kugel und wächst nach rechts
-            val barH = 8f * d
+            val barH = (if (thin) 4f else 8f) * d   // dünner Balken: halb so dick
             val top = (h - barH) / 2f
             val full = RectF(0f, top, w.toFloat(), top + barH)
             c.drawRoundRect(full, barH / 2f, barH / 2f, track)

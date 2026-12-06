@@ -371,7 +371,17 @@ fun AppSettingsSheet(
                 )
                 ListItem(
                     headlineContent = { Text(str(R.string.progress_bar)) },
-                    supportingContent = { Text(if (CornerSettings.waveProgress) str(R.string.progress_wave) else str(R.string.progress_bar_style)) },
+                    supportingContent = {
+                        Text(
+                            str(
+                                when {
+                                    CornerSettings.waveProgress -> R.string.progress_wave
+                                    CornerSettings.thinProgress -> R.string.progress_thin
+                                    else -> R.string.progress_bar_style
+                                }
+                            )
+                        )
+                    },
                     leadingContent = { WaveBarsIcon() },
                     trailingContent = {
                         ChevronRightIcon()
@@ -639,13 +649,29 @@ fun AppSettingsSheet(
             "progressStyle" -> {
                 val progressCtx = LocalContext.current
                 SheetHeader(str(R.string.progress_bar)) { page = "main" }
-                SortOption(str(R.string.progress_bar_style), str(R.string.progress_bar_style_sub), !CornerSettings.waveProgress) {
+                SortOption(
+                    str(R.string.progress_bar_style), str(R.string.progress_bar_style_sub),
+                    !CornerSettings.waveProgress && !CornerSettings.thinProgress
+                ) {
                     CornerSettings.waveProgress = false
+                    CornerSettings.thinProgress = false
                     saveWaveProgress(progressCtx, false)
+                    saveThinProgress(progressCtx, false)
+                }
+                SortOption(
+                    str(R.string.progress_thin), str(R.string.progress_thin_sub),
+                    !CornerSettings.waveProgress && CornerSettings.thinProgress
+                ) {
+                    CornerSettings.waveProgress = false
+                    CornerSettings.thinProgress = true
+                    saveWaveProgress(progressCtx, false)
+                    saveThinProgress(progressCtx, true)
                 }
                 SortOption(str(R.string.progress_wave), str(R.string.progress_wave_sub), CornerSettings.waveProgress) {
                     CornerSettings.waveProgress = true
+                    CornerSettings.thinProgress = false
                     saveWaveProgress(progressCtx, true)
+                    saveThinProgress(progressCtx, false)
                 }
                 Spacer(Modifier.height(32.dp + bottomExtra))
             }

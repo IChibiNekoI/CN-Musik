@@ -120,6 +120,13 @@ fun saveWaveProgress(ctx: Context, on: Boolean) {
     prefs(ctx).edit().putBoolean("wave_progress", on).apply()
 }
 
+/** Dünner Balken: der Balken des Players, nur halb so dick (gilt nur, wenn nicht die Welle gewählt ist) */
+fun readThinProgress(ctx: Context): Boolean = prefs(ctx).getBoolean("thin_progress", false)
+
+fun saveThinProgress(ctx: Context, on: Boolean) {
+    prefs(ctx).edit().putBoolean("thin_progress", on).apply()
+}
+
 /** Aussehen der Kopfzeile: Text, Logo oder (nach dem Easter Egg) der müde Fuchs */
 enum class HeaderStyle { TEXT, LOGO, FOX }
 

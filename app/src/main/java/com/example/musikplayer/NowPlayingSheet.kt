@@ -700,7 +700,10 @@ private fun NowPlayingSheetContent(
                         if (CornerSettings.waveProgress) {
                             WaveProgress(progress = progressValue, seed = song.id, onChange = progressChange, onFinished = progressDone)
                         } else {
-                            PillProgress(progress = progressValue, onChange = progressChange, onFinished = progressDone)
+                            PillProgress(
+                                progress = progressValue, onChange = progressChange, onFinished = progressDone,
+                                thickness = if (CornerSettings.thinProgress) 0.5f else 1f
+                            )
                         }
                         // Optional mittig zwischen den Zeiten: das Ausgabegerät (bei Kopfhörern mit Symbol)
                         Box(

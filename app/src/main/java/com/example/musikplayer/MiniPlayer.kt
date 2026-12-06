@@ -206,7 +206,9 @@ fun PillProgress(
     // als Lambda, damit der Wert nur beim Zeichnen gelesen wird: pro Frame wird nur neu gezeichnet, nicht neu komponiert
     progress: () -> Float,
     onChange: (Float) -> Unit,
-    onFinished: () -> Unit
+    onFinished: () -> Unit,
+    // Dicke des Balkens im Verhältnis zum Normalfall (1 = normal, 0.5 = halb so dick); die Berührfläche bleibt gleich hoch
+    thickness: Float = 1f
 ) {
     val baseColor = MaterialTheme.colorScheme.onSurface
     val change = rememberUpdatedState(onChange)
@@ -266,8 +268,8 @@ fun PillProgress(
             .drawBehind {
                 // Alles wird erst beim Zeichnen gelesen (Fortschritt und Wachstum), ohne Neu-Komposition oder Neu-Layout
                 val g = grow.value
-                val thin = 12.dp.toPx()
-                val thick = 22.dp.toPx()
+                val thin = 12.dp.toPx() * thickness
+                val thick = 22.dp.toPx() * thickness
                 // Der Überschwinger der Feder darf über das Ziel hinaus, aber nie über die Höhe der Berührfläche
                 val h = (thin + (thick - thin) * g).coerceIn(thin * 0.8f, maxOf(size.height, thin * 0.8f))
                 val top = (size.height - h) / 2f
