@@ -107,7 +107,7 @@ fun AppSettingsSheet(
     // Backup: Datei zum Speichern bzw. Auswählen über das Android-Dateisystem-Fenster
     val backupCtx = LocalContext.current
     val backupSongs = remember(allSongs, hiddenSongs) { (allSongs + hiddenSongs).distinctBy { it.id } }
-    var backupProfile by remember { mutableStateOf(false) }   // Hörprofil mitsichern (standardmäßig aus)
+    var backupProfile by remember { mutableStateOf(true) }   // Hörprofil mitsichern (standardmäßig an)
     val createBackup = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("application/json")) { uri ->
         if (uri != null) {
             val ok = try {
