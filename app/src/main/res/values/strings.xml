@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Nayomi</string>
-    <string name="app_header_text">Nayomi</string>
+    <string name="app_name">Naomi</string>
+    <string name="app_header_text">Naomi</string>
     <string name="back">Back</string>
     <string name="delete">Delete</string>
     <string name="cancel">Cancel</string>
@@ -35,7 +35,7 @@
     <string name="header">Header</string>
     <string name="header_logo">ChibiNeko logo</string>
     <string name="header_summary_default">Default</string>
-    <string name="header_option_text">“Nayomi” text</string>
+    <string name="header_option_text">“Naomi” text</string>
     <string name="header_option_logo_sub">Image instead of text</string>
     <string name="audio_info">Audio info in player</string>
     <string name="haptics">Haptic feedback</string>
