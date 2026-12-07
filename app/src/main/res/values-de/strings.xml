@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Musik</string>
-    <string name="app_header_text">Musik</string>
+    <string name="app_name">Naomi</string>
+    <string name="app_header_text">Naomi</string>
     <string name="back">Zurück</string>
     <string name="delete">Löschen</string>
     <string name="cancel">Abbrechen</string>
@@ -35,7 +35,7 @@
     <string name="header">Kopfzeile</string>
     <string name="header_logo">ChibiNeko-Logo</string>
     <string name="header_summary_default">Standard</string>
-    <string name="header_option_text">Text „Musik“</string>
+    <string name="header_option_text">Text „Naomi“</string>
     <string name="header_option_logo_sub">Bild statt Text</string>
     <string name="audio_info">Audioinfos im Player</string>
     <string name="haptics">Haptisches Feedback</string>
