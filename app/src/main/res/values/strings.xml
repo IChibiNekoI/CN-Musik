@@ -32,6 +32,10 @@
     <string name="album_view">Album view</string>
     <string name="playlist_view">Playlist view</string>
     <string name="design">Design</string>
+    <string name="app_icon">App icon</string>
+    <string name="app_icon_naomi">Naomi</string>
+    <string name="app_icon_classic">Classic</string>
+    <string name="app_icon_classic_sub">The previous icon</string>
     <string name="header">Header</string>
     <string name="header_logo">ChibiNeko logo</string>
     <string name="header_summary_default">Default</string>
