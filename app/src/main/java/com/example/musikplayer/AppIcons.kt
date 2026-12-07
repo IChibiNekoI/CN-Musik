@@ -723,3 +723,18 @@ fun CheckIcon(
         drawPath(polyPath(k, 5f, 12.5f, 10f, 17.5f, 19f, 7f), c, style = st)
     }
 }
+
+/** App-Symbol: abgerundetes Quadrat mit Punkt */
+@Composable
+fun AppIconIcon(
+    modifier: Modifier = Modifier, iconSize: Dp = 24.dp,
+    tint: Color = LocalContentColor.current, description: String? = null
+) {
+    LineIcon(modifier, iconSize, tint, description) { c, st, k ->
+        seg(c, st, k, 6f, 4.5f, 18f, 4.5f)
+        seg(c, st, k, 6f, 19.5f, 18f, 19.5f)
+        seg(c, st, k, 4.5f, 6f, 4.5f, 18f)
+        seg(c, st, k, 19.5f, 6f, 19.5f, 18f)
+        seg(c, st, k, 12f, 12f, 12f, 12.01f)
+    }
+}

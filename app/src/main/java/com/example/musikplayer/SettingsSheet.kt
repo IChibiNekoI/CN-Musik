@@ -107,6 +107,8 @@ fun AppSettingsSheet(
     // Backup: Datei zum Speichern bzw. Auswählen über das Android-Dateisystem-Fenster
     val backupCtx = LocalContext.current
     val backupSongs = remember(allSongs, hiddenSongs) { (allSongs + hiddenSongs).distinctBy { it.id } }
+    val iconCtx = LocalContext.current
+    var appIcon by remember { mutableStateOf(currentAppIcon(iconCtx)) }   // Start-Symbol der App
     var backupProfile by remember { mutableStateOf(true) }   // Hörprofil mitsichern (standardmäßig an)
     val createBackup = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("application/json")) { uri ->
         if (uri != null) {
@@ -353,6 +355,16 @@ fun AppSettingsSheet(
                     },
                     colors = clear,
                     modifier = Modifier.bounceClick(pressedScale = 0.97f, haptic = false) { page = "headerView" }
+                )
+                ListItem(
+                    headlineContent = { Text(str(R.string.app_icon)) },
+                    supportingContent = { Text(str(if (appIcon == AppIcon.NAOMI) R.string.app_icon_naomi else R.string.app_icon_classic)) },
+                    leadingContent = { AppIconIcon() },
+                    trailingContent = {
+                        ChevronRightIcon()
+                    },
+                    colors = clear,
+                    modifier = Modifier.bounceClick(pressedScale = 0.97f, haptic = false) { page = "appIcon" }
                 )
                 val swipeCtx = LocalContext.current
                 val swipeOn = CornerSettings.swipeHeader
@@ -687,6 +699,16 @@ fun AppSettingsSheet(
                     SortOption(str(R.string.header_fox), str(R.string.header_fox_sub), headerStyle == HeaderStyle.FOX) {
                         onHeaderStyle(HeaderStyle.FOX)
                     }
+                }
+                Spacer(Modifier.height(32.dp + bottomExtra))
+            }
+            "appIcon" -> {
+                SheetHeader(str(R.string.app_icon)) { page = "main" }
+                SortOption(str(R.string.app_icon_naomi), str(R.string.standard), appIcon == AppIcon.NAOMI) {
+                    setAppIcon(iconCtx, AppIcon.NAOMI); appIcon = currentAppIcon(iconCtx)
+                }
+                SortOption(str(R.string.app_icon_classic), str(R.string.app_icon_classic_sub), appIcon == AppIcon.CLASSIC) {
+                    setAppIcon(iconCtx, AppIcon.CLASSIC); appIcon = currentAppIcon(iconCtx)
                 }
                 Spacer(Modifier.height(32.dp + bottomExtra))
             }
