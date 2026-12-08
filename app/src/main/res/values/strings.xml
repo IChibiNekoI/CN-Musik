@@ -35,12 +35,6 @@
     <string name="app_icon">App icon</string>
     <string name="app_icon_naomi">Naomi</string>
     <string name="app_icon_classic">Classic</string>
-    <string name="app_icon_classic_sub">The previous icon</string>
-    <string name="header">Header</string>
-    <string name="header_logo">ChibiNeko logo</string>
-    <string name="header_summary_default">Default</string>
-    <string name="header_option_text">“Naomi” text</string>
-    <string name="header_option_logo_sub">Image instead of text</string>
     <string name="audio_info">Audio info in player</string>
     <string name="haptics">Haptic feedback</string>
     <string name="music_folders">Music folders</string>
@@ -48,7 +42,6 @@
     <string name="folders_count">%1$d of %2$d folders</string>
     <string name="rescan">Rescan library</string>
     <string name="rescan_busy">Scanning …</string>
-    <string name="rescan_summary">Apply changed tags and covers</string>
     <string name="sort_added">Date added</string>
     <string name="sort_added_sub">Newest first</string>
     <string name="sort_modified">Date modified</string>
@@ -147,9 +140,6 @@
     </plurals>
     <string name="add_songs">Add songs</string>
     <string name="add_n">Add (%1$d)</string>
-    <string name="header_fox">Sleepy fox</string>
-    <string name="header_fox_sub">Unlocked secret</string>
-    <string name="fox_unlocked">🦊 New header unlocked! You can find it in the settings under “Header”.</string>
     <string name="queue">Queue</string>
     <string name="queue_remove">Remove from queue</string>
     <string name="settings_library">Music library</string>
@@ -163,10 +153,7 @@
     <string name="progress_bar">Progress bar</string>
     <string name="progress_bar_style">Bar</string>
     <string name="progress_wave">Wave</string>
-    <string name="progress_bar_style_sub">Simple continuous bar</string>
-    <string name="progress_wave_sub">Waveform made of single bars</string>
     <string name="progress_thin">Thin bar</string>
-    <string name="progress_thin_sub">Like the bar, but half as thick</string>
     <string name="output_device">Show output device</string>
     <string name="playlist_rename">Rename</string>
     <string name="playlist_rename_title">Rename playlist</string>
@@ -192,7 +179,7 @@
     <string name="hidden_tracks_none">None</string>
     <string name="hidden_tracks_empty">No hidden tracks. In the Tracks tab, hide a track from its three-dot menu.</string>
     <string name="hidden_tracks_info_button">Info</string>
-    <string name="hidden_tracks_info">Hidden tracks do not appear in the Tracks tab and are ignored by Neko Mix. They stay visible everywhere else.</string>
+    <string name="hidden_tracks_info">Hidden tracks do not appear in the Tracks tab and are ignored by Remix. They stay visible everywhere else.</string>
     <string name="show_track">Show again</string>
     <string name="backup_title">Backup</string>
     <string name="backup_summary">Settings, hidden tracks, favorites and playlists</string>
@@ -205,11 +192,11 @@
     <string name="backup_restored">Backup restored (%1$d of %2$d tracks found)</string>
     <string name="backup_invalid">This is not a valid backup file</string>
     <string name="backup_profile">Include listening profile</string>
-    <string name="backup_profile_sub">History, play log and Neko Mix data, so a new device keeps what the app has learned</string>
+    <string name="backup_profile_sub">History, play log and Remix data, so a new device keeps what the app has learned</string>
     <string name="backup_restored_unclear">Backup restored (%1$d of %2$d tracks found, %3$d skipped because several matched equally well)</string>
     <string name="backup_restored_pending">Backup restored. Tracks are matched as soon as your library has loaded</string>
     <string name="tab_home">Home</string>
-    <string name="home_mix_title">Your Neko Mix</string>
+    <string name="home_mix_title">Your Remix</string>
     <string name="home_mix_subtitle">Freshly mixed for you</string>
     <string name="home_mix_reshuffle">Refresh mix</string>
     <string name="home_recent_albums">Recently added albums</string>
@@ -229,7 +216,7 @@
     <string name="range_year">Year</string>
     <string name="range_all">All time</string>
     <string name="home_setting_title">Home page</string>
-    <string name="home_setting_summary">Your Neko Mix, new albums and recently played as the first tab</string>
+    <string name="home_setting_summary">Your Remix, new albums and recently played as the first tab</string>
     <string name="auto_gain">Auto gain</string>
     <string name="auto_gain_summary">Evens out the volume between tracks so loud and quiet songs sound alike</string>
     <string name="widget_wide_label">Player with cover background</string>
