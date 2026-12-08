@@ -91,8 +91,6 @@ fun LibraryScreen(
     playlists: List<Playlist>,
     albumStyle: ViewStyle = ViewStyle(),
     playlistStyle: ViewStyle = ViewStyle(),
-    headerStyle: HeaderStyle = HeaderStyle.TEXT,
-    onHeaderTap: () -> Unit = {},
     update: UpdateInfo? = null,
     favorites: List<Long> = emptyList(),
     history: List<Long> = emptyList(),               // zuletzt gehörte Titel, neueste zuerst (Startseite)
@@ -426,7 +424,6 @@ fun LibraryScreen(
         }
     }
     val tapHeader: () -> Unit = {
-        onHeaderTap()
         if (CornerSettings.swipeHeader) { Haptics.snap(ctx); headerAction(0) }
     }
     val swipeHeaderMod = if (CornerSettings.swipeHeader) Modifier.headerSwipe(
@@ -483,50 +480,21 @@ fun LibraryScreen(
                     )
                 )
             } else {
-                // Jeder Tipp auf die Kopfzeile wird gezählt (Easter Egg), ohne sichtbare Welle
+                // Tipp auf die Kopfzeile löst nur die Wisch-/Tipp-Aktion aus, ohne sichtbare Welle
                 val headerTap = remember { MutableInteractionSource() }
-                when (headerStyle) {
-                    HeaderStyle.LOGO -> Box(
-                        Modifier.weight(1f).then(if (CornerSettings.swipeHeader) Modifier.clickable(interactionSource = headerTap, indication = null) { tapHeader() } else Modifier),
-                        contentAlignment = Alignment.CenterStart
-                    ) {
-                        Image(
-                            painter = painterResource(R.drawable.title_logo),
-                            contentDescription = "ChibiNeko",
-                            // Höhe des Logos hier ändern; die Breite folgt dem Seitenverhältnis (362:68)
-                            modifier = Modifier.height(36.dp).aspectRatio(362f / 68f)
-                                .clickable(interactionSource = headerTap, indication = null) { tapHeader() },
-                            colorFilter = ColorFilter.tint(MaterialTheme.colorScheme.onBackground)
-                        )
-                    }
-                    HeaderStyle.FOX -> Box(
-                        Modifier.weight(1f).then(if (CornerSettings.swipeHeader) Modifier.clickable(interactionSource = headerTap, indication = null) { tapHeader() } else Modifier),
-                        contentAlignment = Alignment.CenterStart
-                    ) {
-                        Image(
-                            painter = painterResource(R.drawable.header_fox),
-                            contentDescription = null,
-                            // Höhe des Fuchses hier ändern; die Breite folgt dem Seitenverhältnis (640:390)
-                            modifier = Modifier.height(52.dp).aspectRatio(640f / 390f)
-                                .clickable(interactionSource = headerTap, indication = null) { tapHeader() }
-                        )
-                    }
-                    HeaderStyle.TEXT -> {
-                        Text(
-                            str(R.string.app_header_text),
-                            // Poppins Bold, passend zum Namida-Look
-                            style = MaterialTheme.typography.headlineLarge.copy(
-                                fontFamily = FontFamily(Font(R.font.poppins_bold, FontWeight.Bold)),
-                                fontWeight = FontWeight.Bold
-                            ),
-                            modifier = Modifier.clickable(interactionSource = headerTap, indication = null) { tapHeader() }
-                        )
-                        Spacer(
-                            Modifier.weight(1f).height(48.dp)   // gleiche Höhe wie die Symbol-Tasten, füllt nicht die ganze Höhe
-                                .then(if (CornerSettings.swipeHeader) Modifier.clickable(interactionSource = headerTap, indication = null) { tapHeader() } else Modifier)
-                        )
-                    }
-                }
+                Text(
+                    str(R.string.app_header_text),
+                    // Poppins Bold, passend zum Namida-Look
+                    style = MaterialTheme.typography.headlineLarge.copy(
+                        fontFamily = FontFamily(Font(R.font.poppins_bold, FontWeight.Bold)),
+                        fontWeight = FontWeight.Bold
+                    ),
+                    modifier = Modifier.clickable(interactionSource = headerTap, indication = null) { tapHeader() }
+                )
+                Spacer(
+                    Modifier.weight(1f).height(48.dp)   // gleiche Höhe wie die Symbol-Tasten, füllt nicht die ganze Höhe
+                        .then(if (CornerSettings.swipeHeader) Modifier.clickable(interactionSource = headerTap, indication = null) { tapHeader() } else Modifier)
+                )
                 if (tab == 2) {
                     // In einer geöffneten Playlist blendet sich das Plus aus (dort gibt es ein eigenes Plus für Lieder)
                     AnimatedVisibility(

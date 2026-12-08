@@ -84,9 +84,6 @@ fun AppSettingsSheet(
     onAlbumStyle: (ViewStyle) -> Unit,
     playlistStyle: ViewStyle,
     onPlaylistStyle: (ViewStyle) -> Unit,
-    headerStyle: HeaderStyle,
-    foxUnlocked: Boolean,
-    onHeaderStyle: (HeaderStyle) -> Unit,
     cornerStyle: CornerStyle,
     onCornerStyle: (CornerStyle) -> Unit,
     playerBg: PlayerBackground,
@@ -339,22 +336,6 @@ fun AppSettingsSheet(
                     },
                     colors = clear,
                     modifier = Modifier.bounceClick(pressedScale = 0.97f, haptic = false) { page = "design" }
-                )
-                ListItem(
-                    headlineContent = { Text(str(R.string.header)) },
-                    supportingContent = { Text(
-                            when (headerStyle) {
-                                HeaderStyle.LOGO -> str(R.string.header_logo)
-                                HeaderStyle.FOX -> str(R.string.header_fox)
-                                HeaderStyle.TEXT -> str(R.string.header_summary_default)
-                            }
-                        ) },
-                    leadingContent = { TitleTIcon() },
-                    trailingContent = {
-                        ChevronRightIcon()
-                    },
-                    colors = clear,
-                    modifier = Modifier.bounceClick(pressedScale = 0.97f, haptic = false) { page = "headerView" }
                 )
                 ListItem(
                     headlineContent = { Text(str(R.string.app_icon)) },
@@ -684,21 +665,6 @@ fun AppSettingsSheet(
                     CornerSettings.thinProgress = false
                     saveWaveProgress(progressCtx, true)
                     saveThinProgress(progressCtx, false)
-                }
-                Spacer(Modifier.height(32.dp + bottomExtra))
-            }
-            "headerView" -> {
-                SheetHeader(str(R.string.header)) { page = "main" }
-                SortOption(str(R.string.standard), str(R.string.header_option_text), headerStyle == HeaderStyle.TEXT) {
-                    onHeaderStyle(HeaderStyle.TEXT)
-                }
-                SortOption(str(R.string.header_logo), str(R.string.header_option_logo_sub), headerStyle == HeaderStyle.LOGO) {
-                    onHeaderStyle(HeaderStyle.LOGO)
-                }
-                if (foxUnlocked) {
-                    SortOption(str(R.string.header_fox), str(R.string.header_fox_sub), headerStyle == HeaderStyle.FOX) {
-                        onHeaderStyle(HeaderStyle.FOX)
-                    }
                 }
                 Spacer(Modifier.height(32.dp + bottomExtra))
             }

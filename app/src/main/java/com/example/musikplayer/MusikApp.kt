@@ -128,11 +128,6 @@ fun MusikApp(
         hidden = hidden - s.id
         saveHiddenSongs(ctx, hidden)
     }
-    var headerStyle by remember { mutableStateOf(readHeaderStyle(ctx)) }
-    var foxUnlocked by remember { mutableStateOf(readFoxUnlocked(ctx)) }
-    // Easter Egg: 50 Tipps auf die Kopfzeile hintereinander (Pause zwischen zwei Tipps höchstens 2 Sekunden)
-    var headerTaps by remember { mutableStateOf(0) }
-    var lastHeaderTap by remember { mutableStateOf(0L) }
     Haptics.load(ctx)
     var albumStyle by remember { mutableStateOf(readAlbumStyle(ctx)) }
     var playlistStyle by remember { mutableStateOf(readPlaylistStyle(ctx)) }
@@ -528,18 +523,6 @@ fun MusikApp(
                     playlists = playlists,
                     albumStyle = albumStyle,
                     playlistStyle = playlistStyle,
-                    headerStyle = headerStyle,
-                    onHeaderTap = {
-                        val now = android.os.SystemClock.elapsedRealtime()
-                        headerTaps = if (now - lastHeaderTap > 2000) 1 else headerTaps + 1
-                        lastHeaderTap = now
-                        if (headerTaps >= 50 && !foxUnlocked) {
-                            foxUnlocked = true
-                            saveFoxUnlocked(ctx)
-                            Haptics.snap(ctx)
-                            Toast.makeText(ctx, str(R.string.fox_unlocked), Toast.LENGTH_LONG).show()
-                        }
-                    },
                     update = update,
                     favorites = favorites,
                     history = history,
@@ -743,9 +726,6 @@ fun MusikApp(
                 onAlbumStyle = { albumStyle = it; saveAlbumStyle(ctx, it) },
                 playlistStyle = playlistStyle,
                 onPlaylistStyle = { playlistStyle = it; savePlaylistStyle(ctx, it) },
-                headerStyle = headerStyle,
-                foxUnlocked = foxUnlocked,
-                onHeaderStyle = { headerStyle = it; saveHeaderStyle(ctx, it) },
                 cornerStyle = CornerSettings.style,
                 onCornerStyle = { CornerSettings.style = it; saveCornerStyle(ctx, it) },
                 playerBg = CornerSettings.playerBg,

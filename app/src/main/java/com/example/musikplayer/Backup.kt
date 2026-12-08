@@ -57,13 +57,13 @@ object Backup {
      */
     private val PREF_TYPES: Map<String, String> =
         listOf(
-            "audio_info", "auto_gain", "cover_shadow", "fox_unlocked", "haptics", "header_logo", "menu_unified",
+            "audio_info", "auto_gain", "cover_shadow", "haptics", "menu_unified",
             "mix_shuffle", "player_particles", "show_home", "show_output_device", "show_song_duration", "shuffle", "swipe_header", "thin_progress", "wave_progress"
         ).associateWith { "b" } +
             listOf("mix_repeat", "most_played_range", "repeat").associateWith { "i" } +
             listOf("mix_order_seed", "mix_seed", "q_pos").associateWith { "l" } +
             listOf(
-                "album_style", "corner_style", "favorites", "header_style", "hidden_songs", "history", "language",
+                "album_style", "corner_style", "favorites", "hidden_songs", "history", "language",
                 "mix_dislikes", "mix_skips", "play_log", "play_totals", "player_bg", "playlist_style", "playlists", "sort"
             ).associateWith { "s" } +
             listOf("folder_exclude", "folder_include", "folders").associateWith { "set" }
