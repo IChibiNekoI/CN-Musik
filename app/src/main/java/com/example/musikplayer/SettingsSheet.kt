@@ -522,9 +522,7 @@ fun AppSettingsSheet(
                     )
                     ListItem(
                         headlineContent = { Text(str(R.string.rescan)) },
-                        supportingContent = {
-                            Text(if (rescanning) str(R.string.rescan_busy) else str(R.string.rescan_summary))
-                        },
+                        supportingContent = if (rescanning) { { Text(str(R.string.rescan_busy)) } } else null,
                         leadingContent = { RefreshIcon() },
                         trailingContent = {
                             if (rescanning) CircularProgressIndicator(Modifier.size(24.dp), strokeWidth = 2.dp)
@@ -643,7 +641,7 @@ fun AppSettingsSheet(
                 val progressCtx = LocalContext.current
                 SheetHeader(str(R.string.progress_bar)) { page = "main" }
                 SortOption(
-                    str(R.string.progress_bar_style), str(R.string.progress_bar_style_sub),
+                    str(R.string.progress_bar_style), null,
                     !CornerSettings.waveProgress && !CornerSettings.thinProgress
                 ) {
                     CornerSettings.waveProgress = false
@@ -652,7 +650,7 @@ fun AppSettingsSheet(
                     saveThinProgress(progressCtx, false)
                 }
                 SortOption(
-                    str(R.string.progress_thin), str(R.string.progress_thin_sub),
+                    str(R.string.progress_thin), null,
                     !CornerSettings.waveProgress && CornerSettings.thinProgress
                 ) {
                     CornerSettings.waveProgress = false
@@ -660,7 +658,7 @@ fun AppSettingsSheet(
                     saveWaveProgress(progressCtx, false)
                     saveThinProgress(progressCtx, true)
                 }
-                SortOption(str(R.string.progress_wave), str(R.string.progress_wave_sub), CornerSettings.waveProgress) {
+                SortOption(str(R.string.progress_wave), null, CornerSettings.waveProgress) {
                     CornerSettings.waveProgress = true
                     CornerSettings.thinProgress = false
                     saveWaveProgress(progressCtx, true)
@@ -670,10 +668,10 @@ fun AppSettingsSheet(
             }
             "appIcon" -> {
                 SheetHeader(str(R.string.app_icon)) { page = "main" }
-                SortOption(str(R.string.app_icon_naomi), str(R.string.standard), appIcon == AppIcon.NAOMI) {
+                SortOption(str(R.string.app_icon_naomi), null, appIcon == AppIcon.NAOMI) {
                     setAppIcon(iconCtx, AppIcon.NAOMI); appIcon = currentAppIcon(iconCtx)
                 }
-                SortOption(str(R.string.app_icon_classic), str(R.string.app_icon_classic_sub), appIcon == AppIcon.CLASSIC) {
+                SortOption(str(R.string.app_icon_classic), null, appIcon == AppIcon.CLASSIC) {
                     setAppIcon(iconCtx, AppIcon.CLASSIC); appIcon = currentAppIcon(iconCtx)
                 }
                 Spacer(Modifier.height(32.dp + bottomExtra))
