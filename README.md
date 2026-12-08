@@ -1,8 +1,12 @@
 <div align="center">
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset=".github/assets/naomi_wordmark_light.png">
+  <img src=".github/assets/naomi_wordmark_dark.png" alt="Naomi" height="80">
+</picture>
+
 <p align="center">
 
-# Naomi
 
 **A lightweight, local-first music player for Android.**
 
