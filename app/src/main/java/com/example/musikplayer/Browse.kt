@@ -62,6 +62,9 @@ import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.platform.LocalFocusManager
+import androidx.compose.ui.text.font.Font
+import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -511,7 +514,11 @@ fun LibraryScreen(
                     HeaderStyle.TEXT -> {
                         Text(
                             str(R.string.app_header_text),
-                            style = MaterialTheme.typography.headlineLarge,
+                            // Poppins Bold, passend zum Namida-Look
+                            style = MaterialTheme.typography.headlineLarge.copy(
+                                fontFamily = FontFamily(Font(R.font.poppins_bold, FontWeight.Bold)),
+                                fontWeight = FontWeight.Bold
+                            ),
                             modifier = Modifier.clickable(interactionSource = headerTap, indication = null) { tapHeader() }
                         )
                         Spacer(
