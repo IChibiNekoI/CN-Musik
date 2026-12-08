@@ -1,5 +1,5 @@
 <div align="center">
-<img src="app/src/main/res/drawable/title_logo.png" width="200" height="120" alt="Logo">
+
 <p align="center">
 
 # Naomi
