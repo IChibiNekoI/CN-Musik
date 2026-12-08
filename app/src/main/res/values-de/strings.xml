@@ -35,12 +35,6 @@
     <string name="app_icon">App-Symbol</string>
     <string name="app_icon_naomi">Naomi</string>
     <string name="app_icon_classic">Klassisch</string>
-    <string name="app_icon_classic_sub">Das bisherige Symbol</string>
-    <string name="header">Kopfzeile</string>
-    <string name="header_logo">ChibiNeko-Logo</string>
-    <string name="header_summary_default">Standard</string>
-    <string name="header_option_text">Text „Naomi“</string>
-    <string name="header_option_logo_sub">Bild statt Text</string>
     <string name="audio_info">Audioinfos im Player</string>
     <string name="haptics">Haptisches Feedback</string>
     <string name="music_folders">Musikordner</string>
@@ -48,7 +42,6 @@
     <string name="folders_count">%1$d von %2$d Ordnern</string>
     <string name="rescan">Bibliothek neu einlesen</string>
     <string name="rescan_busy">Wird eingelesen …</string>
-    <string name="rescan_summary">Geänderte Tags und Cover übernehmen</string>
     <string name="sort_added">Datum hinzugefügt</string>
     <string name="sort_added_sub">Neueste zuerst</string>
     <string name="sort_modified">Datum modifiziert</string>
@@ -147,9 +140,6 @@
     </plurals>
     <string name="add_songs">Lieder hinzufügen</string>
     <string name="add_n">Hinzufügen (%1$d)</string>
-    <string name="header_fox">Müder Fuchs</string>
-    <string name="header_fox_sub">Geheim freigeschaltet</string>
-    <string name="fox_unlocked">🦊 Neue Kopfzeile freigeschaltet! Du findest sie in den Einstellungen unter „Kopfzeile“.</string>
     <string name="queue">Warteschlange</string>
     <string name="queue_remove">Aus Warteschlange entfernen</string>
     <string name="settings_library">Musikbibliothek</string>
@@ -163,10 +153,7 @@
     <string name="progress_bar">Fortschrittsbalken</string>
     <string name="progress_bar_style">Balken</string>
     <string name="progress_wave">Welle</string>
-    <string name="progress_bar_style_sub">Einfacher, durchgehender Balken</string>
-    <string name="progress_wave_sub">Wellenform aus einzelnen Balken</string>
     <string name="progress_thin">Dünner Balken</string>
-    <string name="progress_thin_sub">Wie der Balken, nur halb so dick</string>
     <string name="output_device">Ausgabegerät anzeigen</string>
     <string name="playlist_rename">Umbenennen</string>
     <string name="playlist_rename_title">Playlist umbenennen</string>
@@ -192,7 +179,7 @@
     <string name="hidden_tracks_none">Keine</string>
     <string name="hidden_tracks_empty">Keine ausgeblendeten Titel. Im Titel-Tab blendest du einen Titel über das Drei-Punkte-Menü aus.</string>
     <string name="hidden_tracks_info_button">Info</string>
-    <string name="hidden_tracks_info">Ausgeblendete Titel erscheinen nicht im Titel-Tab und werden vom Neko Mix nicht berücksichtigt. In allen anderen Bereichen bleiben sie sichtbar.</string>
+    <string name="hidden_tracks_info">Ausgeblendete Titel erscheinen nicht im Titel-Tab und werden vom Remix nicht berücksichtigt. In allen anderen Bereichen bleiben sie sichtbar.</string>
     <string name="show_track">Wieder einblenden</string>
     <string name="backup_title">Backup</string>
     <string name="backup_summary">Einstellungen, ausgeblendete Titel, Favoriten und Playlists</string>
@@ -205,11 +192,11 @@
     <string name="backup_restored">Backup wiederhergestellt (%1$d von %2$d Titeln gefunden)</string>
     <string name="backup_invalid">Das ist keine gültige Backup-Datei</string>
     <string name="backup_profile">Persönliches Hörprofil einschließen</string>
-    <string name="backup_profile_sub">Verlauf, Hörprotokoll und Neko-Mix-Daten, damit ein neues Gerät das Gelernte behält</string>
+    <string name="backup_profile_sub">Verlauf, Hörprotokoll und Remix-Daten, damit ein neues Gerät das Gelernte behält</string>
     <string name="backup_restored_unclear">Backup wiederhergestellt (%1$d von %2$d Titeln gefunden, %3$d übersprungen, weil mehrere gleich gut passten)</string>
     <string name="backup_restored_pending">Backup wiederhergestellt. Die Titel werden zugeordnet, sobald deine Bibliothek geladen ist</string>
     <string name="tab_home">Start</string>
-    <string name="home_mix_title">Dein Neko Mix</string>
+    <string name="home_mix_title">Dein Remix</string>
     <string name="home_mix_subtitle">Frisch für dich gemischt</string>
     <string name="home_mix_reshuffle">Mix aktualisieren</string>
     <string name="home_recent_albums">Zuletzt hinzugefügte Alben</string>
@@ -229,7 +216,7 @@
     <string name="range_year">Jahr</string>
     <string name="range_all">Gesamte Zeit</string>
     <string name="home_setting_title">Startseite</string>
-    <string name="home_setting_summary">Dein Neko Mix, neue Alben und zuletzt gehörte Titel als erster Tab</string>
+    <string name="home_setting_summary">Dein Remix, neue Alben und zuletzt gehörte Titel als erster Tab</string>
     <string name="auto_gain">Konstante Lautstärke</string>
     <string name="auto_gain_summary">Gleicht die Lautstärke zwischen Titeln an</string>
     <string name="widget_wide_label">Player mit Cover-Hintergrund</string>
