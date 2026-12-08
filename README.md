@@ -82,12 +82,11 @@ Listen to the music on your device with playlists, favorites, a built-in tag edi
 
 ## 📱 Screenshots
 
+<img width="2048" height="1536" alt="Titelloses 140_20261208062807" src="https://github.com/user-attachments/assets/c3ab14b0-53b7-4dd3-b9f8-93b121278a81" />
   <img src="https://github.com/user-attachments/assets/6fbbb03a-2253-4b00-af4a-fd5e198c6ca7" alt="ChibiNeko Music screenshot — library" width="49%" />
   <img src="https://github.com/user-attachments/assets/fae7b6bd-f2a1-400c-a6b0-21f202a14049" alt="ChibiNeko Music screenshot — player" width="49%" />
 </p>
 <p align="center">
-  <img src="https://github.com/user-attachments/assets/4381109c-41d1-4e21-a5da-f464fe0b5c56" alt="ChibiNeko Music screenshot" width="49%" />
-  <img src="https://github.com/user-attachments/assets/0bff222b-5082-4907-acf2-a83dee1c98e3" alt="ChibiNeko Music screenshot — settings" width="49%" />
 </p>
 
 ## 🔒 Privacy
