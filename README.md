@@ -1,8 +1,8 @@
 <div align="center">
-ChibiNeko
+<img src="app/src/main/res/drawable/title_logo.png" width="200" height="120" alt="Logo">
 <p align="center">
 
-# Musik
+# Naomi
 
 **A lightweight, local-first music player for Android.**
 
