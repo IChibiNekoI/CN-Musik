@@ -100,6 +100,9 @@ fun AppSettingsSheet(
     onDismiss: () -> Unit
 ) {
     var page by remember { mutableStateOf("main") }
+    // Scrollstand außerhalb des AnimatedContent merken, sonst springt die Seite beim Zurückgehen nach oben
+    val mainScroll = rememberScrollState()
+    val indexScroll = rememberScrollState()
 
     // Backup: Datei zum Speichern bzw. Auswählen über das Android-Dateisystem-Fenster
     val backupCtx = LocalContext.current
@@ -228,7 +231,7 @@ fun AppSettingsSheet(
                 Column(
                     Modifier
                         .weight(1f, fill = false)
-                        .verticalScroll(rememberScrollState())
+                        .verticalScroll(mainScroll)
                 ) {
                 Text(
                     str(R.string.settings_library),
@@ -496,7 +499,7 @@ fun AppSettingsSheet(
                 Column(
                     Modifier
                         .weight(1f, fill = false)
-                        .verticalScroll(rememberScrollState())
+                        .verticalScroll(indexScroll)
                 ) {
                     FolderListSection(
                         title = str(R.string.folder_list),
