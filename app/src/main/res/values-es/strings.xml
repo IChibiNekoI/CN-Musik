@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Música</string>
-    <string name="app_header_text">Música</string>
+    <string name="app_name">Naomi</string>
+    <string name="app_header_text">Naomi</string>
     <string name="back">Atrás</string>
     <string name="delete">Eliminar</string>
     <string name="cancel">Cancelar</string>
@@ -32,11 +32,6 @@
     <string name="album_view">Vista de álbumes</string>
     <string name="playlist_view">Vista de listas</string>
     <string name="design">Diseño</string>
-    <string name="header">Cabecera</string>
-    <string name="header_logo">Logotipo de ChibiNeko</string>
-    <string name="header_summary_default">Predeterminado</string>
-    <string name="header_option_text">Texto «Música»</string>
-    <string name="header_option_logo_sub">Imagen en lugar de texto</string>
     <string name="audio_info">Información de audio en el reproductor</string>
     <string name="haptics">Respuesta háptica</string>
     <string name="music_folders">Carpetas de música</string>
@@ -44,7 +39,6 @@
     <string name="folders_count">%1$d de %2$d carpetas</string>
     <string name="rescan">Volver a analizar la biblioteca</string>
     <string name="rescan_busy">Analizando …</string>
-    <string name="rescan_summary">Aplicar etiquetas y portadas modificadas</string>
     <string name="sort_added">Fecha de adición</string>
     <string name="sort_added_sub">Más reciente primero</string>
     <string name="sort_modified">Fecha de modificación</string>
@@ -147,9 +141,6 @@
     </plurals>
     <string name="add_songs">Añadir canciones</string>
     <string name="add_n">Añadir (%1$d)</string>
-    <string name="header_fox">Zorro dormilón</string>
-    <string name="header_fox_sub">Secreto desbloqueado</string>
-    <string name="fox_unlocked">🦊 ¡Nueva cabecera desbloqueada! La encuentras en los ajustes, en «Cabecera».</string>
     <string name="queue">Cola</string>
     <string name="queue_remove">Quitar de la cola</string>
     <string name="settings_library">Biblioteca de música</string>
@@ -160,11 +151,13 @@
     <string name="design_summary">Esquinas, fondo del reproductor y sombra de la portada</string>
     <string name="audio_info_summary">Información adicional sobre los archivos de música</string>
     <string name="haptics_summary">Vibraciones sutiles en botones, interruptores y gestos</string>
+    <string name="app_icon">Icono de la app</string>
+    <string name="app_icon_naomi">Naomi</string>
+    <string name="app_icon_classic">Clásico</string>
+    <string name="progress_thin">Barra fina</string>
     <string name="progress_bar">Barra de progreso</string>
     <string name="progress_bar_style">Barra</string>
     <string name="progress_wave">Onda</string>
-    <string name="progress_bar_style_sub">Barra continua simple</string>
-    <string name="progress_wave_sub">Forma de onda hecha de barras sueltas</string>
     <string name="output_device">Mostrar dispositivo de salida</string>
     <string name="playlist_rename">Renombrar</string>
     <string name="playlist_rename_title">Renombrar lista</string>
@@ -190,7 +183,7 @@
     <string name="hidden_tracks_none">Ninguna</string>
     <string name="hidden_tracks_empty">No hay canciones ocultas. En la pestaña Canciones, oculta una canción desde su menú de tres puntos.</string>
     <string name="hidden_tracks_info_button">Información</string>
-    <string name="hidden_tracks_info">Las canciones ocultas no aparecen en la pestaña Canciones y Neko Mix no las tiene en cuenta. En el resto de la app siguen visibles.</string>
+    <string name="hidden_tracks_info">Las canciones ocultas no aparecen en la pestaña Canciones y Remix no las tiene en cuenta. En el resto de la app siguen visibles.</string>
     <string name="show_track">Mostrar de nuevo</string>
     <string name="backup_title">Copia de seguridad</string>
     <string name="backup_summary">Ajustes, canciones ocultas, favoritos y listas</string>
@@ -203,11 +196,11 @@
     <string name="backup_restored">Copia restaurada (%1$d de %2$d canciones encontradas)</string>
     <string name="backup_invalid">Este no es un archivo de copia de seguridad válido</string>
     <string name="backup_profile">Incluir perfil de escucha</string>
-    <string name="backup_profile_sub">Historial, registro de reproducciones y datos de Neko Mix, para que un dispositivo nuevo conserve lo aprendido</string>
+    <string name="backup_profile_sub">Historial, registro de reproducciones y datos de Remix, para que un dispositivo nuevo conserve lo aprendido</string>
     <string name="backup_restored_unclear">Copia restaurada (%1$d de %2$d canciones encontradas, %3$d omitidas porque varias coincidían por igual)</string>
     <string name="backup_restored_pending">Copia restaurada. Las canciones se asignarán en cuanto se cargue tu biblioteca</string>
     <string name="tab_home">Inicio</string>
-    <string name="home_mix_title">Tu Neko Mix</string>
+    <string name="home_mix_title">Tu Remix</string>
     <string name="home_mix_subtitle">Recién mezclado para ti</string>
     <string name="home_mix_reshuffle">Actualizar mix</string>
     <string name="home_recent_albums">Álbumes añadidos recientemente</string>
@@ -227,7 +220,7 @@
     <string name="range_year">Año</string>
     <string name="range_all">Todo el tiempo</string>
     <string name="home_setting_title">Página de inicio</string>
-    <string name="home_setting_summary">Tu Neko Mix, álbumes nuevos y escuchadas recientemente como primera pestaña</string>
+    <string name="home_setting_summary">Tu Remix, álbumes nuevos y escuchadas recientemente como primera pestaña</string>
     <string name="auto_gain">Ganancia automática</string>
     <string name="auto_gain_summary">Iguala el volumen entre canciones para que las fuertes y las suaves suenen parecido</string>
      <string name="widget_wide_label">Reproductor con portada de fondo</string>
@@ -265,7 +258,6 @@
         <item quantity="other">%d carpetas</item>
     </plurals>
     <string name="stats_title">Estadísticas</string>
-    <string name="stats_sub">Gráficos y rankings de tu escucha</string>
     <string name="stats_library">Biblioteca</string>
     <string name="stats_tracks">Canciones</string>
     <string name="stats_albums">Álbumes</string>
