@@ -151,6 +151,8 @@
     <string name="design_summary">Esquinas, fondo del reproductor y sombra de la portada</string>
     <string name="audio_info_summary">Información adicional sobre los archivos de música</string>
     <string name="haptics_summary">Vibraciones sutiles en botones, interruptores y gestos</string>
+    <string name="app_name_title">Nombre de la app</string>
+    <string name="app_name_music">Música</string>
     <string name="app_icon">Icono de la app</string>
     <string name="app_icon_naomi">Naomi</string>
     <string name="app_icon_classic">Clásico</string>
