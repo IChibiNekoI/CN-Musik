@@ -109,6 +109,7 @@ fun AppSettingsSheet(
     val backupSongs = remember(allSongs, hiddenSongs) { (allSongs + hiddenSongs).distinctBy { it.id } }
     val iconCtx = LocalContext.current
     var appIcon by remember { mutableStateOf(currentAppIcon(iconCtx)) }   // Start-Symbol der App
+    var appName by remember { mutableStateOf(currentAppName(iconCtx)) }   // Name unter dem Symbol
     var backupProfile by remember { mutableStateOf(true) }   // Hörprofil mitsichern (standardmäßig an)
     val createBackup = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("application/json")) { uri ->
         if (uri != null) {
@@ -340,16 +341,6 @@ fun AppSettingsSheet(
                     colors = clear,
                     modifier = Modifier.bounceClick(pressedScale = 0.97f, haptic = false) { page = "design" }
                 )
-                ListItem(
-                    headlineContent = { Text(str(R.string.app_icon)) },
-                    supportingContent = { Text(str(if (appIcon == AppIcon.NAOMI) R.string.app_icon_naomi else R.string.app_icon_classic)) },
-                    leadingContent = { AppIconIcon() },
-                    trailingContent = {
-                        ChevronRightIcon()
-                    },
-                    colors = clear,
-                    modifier = Modifier.bounceClick(pressedScale = 0.97f, haptic = false) { page = "appIcon" }
-                )
                 val swipeCtx = LocalContext.current
                 val swipeOn = CornerSettings.swipeHeader
                 ListItem(
@@ -482,6 +473,26 @@ fun AppSettingsSheet(
                     },
                     colors = clear,
                     modifier = Modifier.bounceClick(pressedScale = 0.97f, haptic = false) { page = "language" }
+                )
+                ListItem(
+                    headlineContent = { Text(str(R.string.app_icon)) },
+                    supportingContent = { Text(str(if (appIcon == AppIcon.NAOMI) R.string.app_icon_naomi else R.string.app_icon_classic)) },
+                    leadingContent = { AppIconIcon() },
+                    trailingContent = {
+                        ChevronRightIcon()
+                    },
+                    colors = clear,
+                    modifier = Modifier.bounceClick(pressedScale = 0.97f, haptic = false) { page = "appIcon" }
+                )
+                ListItem(
+                    headlineContent = { Text(str(R.string.app_name_title)) },
+                    supportingContent = { Text(str(if (appName == AppName.NAOMI) R.string.app_name else R.string.app_name_music)) },
+                    leadingContent = { TitleTIcon() },
+                    trailingContent = {
+                        ChevronRightIcon()
+                    },
+                    colors = clear,
+                    modifier = Modifier.bounceClick(pressedScale = 0.97f, haptic = false) { page = "appName" }
                 )
                 ListItem(
                     headlineContent = { Text(str(R.string.backup_title)) },
@@ -676,6 +687,16 @@ fun AppSettingsSheet(
                 }
                 SortOption(str(R.string.app_icon_classic), null, appIcon == AppIcon.CLASSIC) {
                     setAppIcon(iconCtx, AppIcon.CLASSIC); appIcon = currentAppIcon(iconCtx)
+                }
+                Spacer(Modifier.height(32.dp + bottomExtra))
+            }
+            "appName" -> {
+                SheetHeader(str(R.string.app_name_title)) { page = "main" }
+                SortOption(str(R.string.app_name), null, appName == AppName.NAOMI) {
+                    setAppName(iconCtx, AppName.NAOMI); appName = currentAppName(iconCtx)
+                }
+                SortOption(str(R.string.app_name_music), null, appName == AppName.MUSIC) {
+                    setAppName(iconCtx, AppName.MUSIC); appName = currentAppName(iconCtx)
                 }
                 Spacer(Modifier.height(32.dp + bottomExtra))
             }
