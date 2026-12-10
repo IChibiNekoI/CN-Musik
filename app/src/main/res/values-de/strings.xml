@@ -32,6 +32,8 @@
     <string name="album_view">Alben-Ansicht</string>
     <string name="playlist_view">Playlist-Ansicht</string>
     <string name="design">Design</string>
+    <string name="app_name_title">App-Name</string>
+    <string name="app_name_music">Musik</string>
     <string name="app_icon">App-Symbol</string>
     <string name="app_icon_naomi">Naomi</string>
     <string name="app_icon_classic">Klassisch</string>
