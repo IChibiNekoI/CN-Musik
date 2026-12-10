@@ -32,6 +32,8 @@
     <string name="album_view">Album view</string>
     <string name="playlist_view">Playlist view</string>
     <string name="design">Design</string>
+    <string name="app_name_title">App name</string>
+    <string name="app_name_music">Music</string>
     <string name="app_icon">App icon</string>
     <string name="app_icon_naomi">Naomi</string>
     <string name="app_icon_classic">Classic</string>
