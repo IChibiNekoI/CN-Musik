@@ -676,7 +676,7 @@ fun LibraryScreen(
         Row(
             Modifier
                 .horizontalScroll(rememberScrollState())
-                .padding(horizontal = 16.dp, vertical = 8.dp),
+                .padding(start = 16.dp, end = 16.dp, top = 8.dp),   // unten kein Abstand: die Liste beginnt direkt darunter
             horizontalArrangement = Arrangement.spacedBy(8.dp)
         ) {
             // Start, Titel, Album, Playlists und Favoriten (nur sobald es welche gibt): alle nur mit Symbol, alle gleich breit
