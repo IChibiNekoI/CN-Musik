@@ -610,34 +610,38 @@ fun LanguageIcon(
 }
 
 
-/** Ablage mit Pfeil nach unten (Backup) */
+/** Schachtel mit Deckel: gemeinsame Form aller Backup-Symbole (Einstellungsliste, Erstellen, Wiederherstellen) */
+private fun DrawScope.backupBox(c: Color, st: Stroke, k: Float) {
+    drawRoundRect(
+        c, topLeft = Offset(3.5f * k, 4.5f * k), size = Size(17f * k, 5f * k),
+        cornerRadius = CornerRadius(2.4f * k), style = st
+    )
+    drawPath(polyPath(k, 5.5f, 9.5f, 5.5f, 20f, 18.5f, 20f, 18.5f, 9.5f), c, style = st.rounded(3f * k))
+}
+
+/** Schachtel mit Pfeil nach unten (Backup erstellen) */
 @Composable
 fun BackupIcon(
     modifier: Modifier = Modifier, iconSize: Dp = 24.dp,
     tint: Color = LocalContentColor.current, description: String? = null
 ) {
     LineIcon(modifier, iconSize, tint, description) { c, st, k ->
-        // Pfeil nach unten
-        seg(c, st, k, 12f, 3.8f, 12f, 14.6f)
-        drawPath(polyPath(k, 7.4f, 10.2f, 12f, 14.8f, 16.6f, 10.2f), c, style = st.rounded(0.8f * k))
-        // Ablage mit weich gerundeten Ecken
-        drawPath(polyPath(k, 4.2f, 14.6f, 4.2f, 19.6f, 19.8f, 19.6f, 19.8f, 14.6f), c, style = st.rounded(2.6f * k))
+        backupBox(c, st, k)
+        seg(c, st, k, 12f, 12.2f, 12f, 16.6f)
+        drawPath(polyPath(k, 10f, 14.7f, 12f, 16.8f, 14f, 14.7f), c, style = st)
     }
 }
 
-/** Ablage mit Pfeil nach oben (Backup wiederherstellen) */
+/** Schachtel mit Pfeil nach oben (Backup wiederherstellen) */
 @Composable
 fun RestoreIcon(
     modifier: Modifier = Modifier, iconSize: Dp = 24.dp,
     tint: Color = LocalContentColor.current, description: String? = null
 ) {
     LineIcon(modifier, iconSize, tint, description) { c, st, k ->
-        seg(c, st, k, 12f, 15f, 12f, 3.5f)
-        seg(c, st, k, 7.5f, 8f, 12f, 3.5f)
-        seg(c, st, k, 16.5f, 8f, 12f, 3.5f)
-        seg(c, st, k, 4f, 15.5f, 4f, 20f)
-        seg(c, st, k, 4f, 20f, 20f, 20f)
-        seg(c, st, k, 20f, 20f, 20f, 15.5f)
+        backupBox(c, st, k)
+        seg(c, st, k, 12f, 16.6f, 12f, 12.2f)
+        drawPath(polyPath(k, 10f, 14.1f, 12f, 12f, 14f, 14.1f), c, style = st)
     }
 }
 
@@ -648,12 +652,7 @@ fun ArchiveIcon(
     tint: Color = LocalContentColor.current, description: String? = null
 ) {
     LineIcon(modifier, iconSize, tint, description) { c, st, k ->
-        // Schachtel mit Deckel und Pfeil nach unten
-        drawRoundRect(
-            c, topLeft = Offset(3.5f * k, 4.5f * k), size = Size(17f * k, 5f * k),
-            cornerRadius = CornerRadius(2.4f * k), style = st
-        )
-        drawPath(polyPath(k, 5.5f, 9.5f, 5.5f, 20f, 18.5f, 20f, 18.5f, 9.5f), c, style = st.rounded(3f * k))
+        backupBox(c, st, k)
         seg(c, st, k, 12f, 12.2f, 12f, 16.6f)
         drawPath(polyPath(k, 10f, 14.7f, 12f, 16.8f, 14f, 14.7f), c, style = st)
     }
