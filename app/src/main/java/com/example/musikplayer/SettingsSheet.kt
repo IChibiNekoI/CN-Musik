@@ -467,7 +467,7 @@ fun AppSettingsSheet(
                             }
                         )
                     },
-                    leadingContent = { GlobeIcon() },
+                    leadingContent = { LanguageIcon() },
                     trailingContent = {
                         ChevronRightIcon()
                     },
@@ -487,7 +487,7 @@ fun AppSettingsSheet(
                 ListItem(
                     headlineContent = { Text(str(R.string.app_name_title)) },
                     supportingContent = { Text(str(if (appName == AppName.NAOMI) R.string.app_name else R.string.app_name_music)) },
-                    leadingContent = { TitleTIcon() },
+                    leadingContent = { AppNameIcon() },
                     trailingContent = {
                         ChevronRightIcon()
                     },
@@ -496,7 +496,7 @@ fun AppSettingsSheet(
                 )
                 ListItem(
                     headlineContent = { Text(str(R.string.backup_title)) },
-                    leadingContent = { BackupIcon() },
+                    leadingContent = { ArchiveIcon() },
                     trailingContent = { ChevronRightIcon() },
                     colors = clear,
                     modifier = Modifier.bounceClick(pressedScale = 0.97f, haptic = false) { page = "backup" }

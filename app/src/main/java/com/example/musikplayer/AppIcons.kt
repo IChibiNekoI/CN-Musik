@@ -121,15 +121,17 @@ fun FolderIcon(
     }
 }
 
-/** Großes T (Titel der Startseite) */
+/** Großes und kleines A (App-Name) */
 @Composable
-fun TitleTIcon(
+fun AppNameIcon(
     modifier: Modifier = Modifier, iconSize: Dp = 24.dp,
     tint: Color = LocalContentColor.current, description: String? = null
 ) {
     LineIcon(modifier, iconSize, tint, description) { c, st, k ->
-        seg(c, st, k, 6f, 6.5f, 18f, 6.5f)
-        seg(c, st, k, 12f, 6.5f, 12f, 18.5f)
+        drawPath(polyPath(k, 3.5f, 17.5f, 8.3f, 6.5f, 13.1f, 17.5f), c, style = st)
+        seg(c, st, k, 5.2f, 13.6f, 11.4f, 13.6f)
+        drawCircle(c, radius = 2.9f * k, center = Offset(17.1f * k, 14.4f * k), style = st)
+        seg(c, st, k, 20f, 11.5f, 20f, 17.5f)
     }
 }
 
@@ -589,16 +591,21 @@ fun MusicNoteIcon(
     }
 }
 
-/** Globus (Sprache) */
+/** Sprechblase (Sprache) */
 @Composable
-fun GlobeIcon(
+fun LanguageIcon(
     modifier: Modifier = Modifier, iconSize: Dp = 24.dp,
     tint: Color = LocalContentColor.current, description: String? = null
 ) {
     LineIcon(modifier, iconSize, tint, description) { c, st, k ->
-        drawCircle(c, radius = 9f * k, center = Offset(12f * k, 12f * k), style = st)
-        drawOval(c, topLeft = Offset(8.2f * k, 3f * k), size = Size(7.6f * k, 18f * k), style = st)
-        seg(c, st, k, 3f, 12f, 21f, 12f)
+        // Sprechblase mit Schwänzchen und einem A
+        drawRoundRect(
+            c, topLeft = Offset(3.5f * k, 4.5f * k), size = Size(17f * k, 12f * k),
+            cornerRadius = CornerRadius(5f * k), style = st
+        )
+        drawPath(polyPath(k, 8.6f, 16.5f, 5.6f, 20.2f, 11.4f, 16.5f), c, style = st)
+        drawPath(polyPath(k, 9.2f, 13.2f, 12f, 7.8f, 14.8f, 13.2f), c, style = st)
+        seg(c, st, k, 10.3f, 11.3f, 13.7f, 11.3f)
     }
 }
 
@@ -631,6 +638,24 @@ fun RestoreIcon(
         seg(c, st, k, 4f, 15.5f, 4f, 20f)
         seg(c, st, k, 4f, 20f, 20f, 20f)
         seg(c, st, k, 20f, 20f, 20f, 15.5f)
+    }
+}
+
+/** Schachtel mit Pfeil nach unten (Backup in der Einstellungsliste) */
+@Composable
+fun ArchiveIcon(
+    modifier: Modifier = Modifier, iconSize: Dp = 24.dp,
+    tint: Color = LocalContentColor.current, description: String? = null
+) {
+    LineIcon(modifier, iconSize, tint, description) { c, st, k ->
+        // Schachtel mit Deckel und Pfeil nach unten
+        drawRoundRect(
+            c, topLeft = Offset(3.5f * k, 4.5f * k), size = Size(17f * k, 5f * k),
+            cornerRadius = CornerRadius(2.4f * k), style = st
+        )
+        drawPath(polyPath(k, 5.5f, 9.5f, 5.5f, 20f, 18.5f, 20f, 18.5f, 9.5f), c, style = st.rounded(3f * k))
+        seg(c, st, k, 12f, 12.2f, 12f, 16.6f)
+        drawPath(polyPath(k, 10f, 14.7f, 12f, 16.8f, 14f, 14.7f), c, style = st)
     }
 }
 
@@ -724,17 +749,24 @@ fun CheckIcon(
     }
 }
 
-/** App-Symbol: abgerundetes Quadrat mit Punkt */
+/** Kachel mit Note (App-Symbol) */
 @Composable
 fun AppIconIcon(
     modifier: Modifier = Modifier, iconSize: Dp = 24.dp,
     tint: Color = LocalContentColor.current, description: String? = null
 ) {
     LineIcon(modifier, iconSize, tint, description) { c, st, k ->
-        seg(c, st, k, 6f, 4.5f, 18f, 4.5f)
-        seg(c, st, k, 6f, 19.5f, 18f, 19.5f)
-        seg(c, st, k, 4.5f, 6f, 4.5f, 18f)
-        seg(c, st, k, 19.5f, 6f, 19.5f, 18f)
-        seg(c, st, k, 12f, 12f, 12f, 12.01f)
+        // Abgerundete Kachel mit einer Note
+        drawRoundRect(
+            c, topLeft = Offset(3.5f * k, 3.5f * k), size = Size(17f * k, 17f * k),
+            cornerRadius = CornerRadius(5.6f * k), style = st
+        )
+        drawCircle(c, radius = 2.1f * k, center = Offset(10.3f * k, 15.1f * k), style = st)
+        seg(c, st, k, 12.4f, 15.1f, 12.4f, 8.2f)
+        val flag = Path().apply {
+            moveTo(12.4f * k, 8.2f * k)
+            cubicTo(14.2f * k, 8.3f * k, 15.6f * k, 9.2f * k, 15.8f * k, 11.4f * k)
+        }
+        drawPath(flag, c, style = st)
     }
 }
