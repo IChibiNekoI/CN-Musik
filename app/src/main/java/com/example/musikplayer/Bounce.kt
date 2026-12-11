@@ -13,6 +13,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.nestedscroll.NestedScrollConnection
@@ -106,5 +107,8 @@ fun Modifier.bounceOverscroll(): Modifier {
     }
     return this
         .nestedScroll(connection)
+        // Zuerst auf die Listengrenzen zuschneiden, dann verschieben: Der gedehnte Inhalt darf nie über die Kopfzeile,
+        // die Chips oder den Miniplayer hinausragen, sondern wird an der Listenkante abgeschnitten
+        .clipToBounds()
         .graphicsLayer { translationY = sign(raw) * rubberBand(abs(raw), limitPx) }
 }
