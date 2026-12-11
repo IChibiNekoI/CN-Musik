@@ -262,7 +262,7 @@ fun <T> ReorderableList(
             }
         },
         state = listState,
-        contentPadding = contentPadding
+        contentPadding = contentPadding.withFadeInset()
     ) {
         itemsIndexed(order, key = { _, s -> itemKey(s) }) { i, s ->
             val itemModifier = if (dragKey == itemKey(s)) {
@@ -505,7 +505,7 @@ fun <T> ReorderableGrid(
                 }
             },
             state = gridState,
-            contentPadding = contentPadding,
+            contentPadding = contentPadding.withFadeInset(),
             horizontalArrangement = horizontalArrangement,
             verticalArrangement = verticalArrangement
         ) {

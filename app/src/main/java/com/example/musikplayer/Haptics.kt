@@ -159,7 +159,7 @@ fun HapticLazyColumn(
     content: LazyListScope.() -> Unit
 ) {
     EdgeHaptics(state)
-    LazyColumn(modifier = modifier.topEdgeFade(state), state = state, contentPadding = contentPadding, content = content)
+    LazyColumn(modifier = modifier.topEdgeFade(state), state = state, contentPadding = contentPadding.withFadeInset(), content = content)
 }
 
 /** Raster: vibriert nur, wenn man oben oder unten ankommt, nicht während des Scrollens ([EdgeHaptics]). */
@@ -178,7 +178,7 @@ fun HapticLazyGrid(
         columns = columns,
         modifier = modifier.topEdgeFade(state),
         state = state,
-        contentPadding = contentPadding,
+        contentPadding = contentPadding.withFadeInset(),
         horizontalArrangement = horizontalArrangement,
         verticalArrangement = verticalArrangement,
         content = content
