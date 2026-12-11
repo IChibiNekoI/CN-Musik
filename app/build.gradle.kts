@@ -10,8 +10,8 @@ android {
         applicationId = "io.github.ichibinekoi.chibineko"
         minSdk = 31
         targetSdk = 36
-        versionCode = 30308
-        versionName = "3.3.8"
+        versionCode = 30400
+        versionName = "3.4.0"
     }
     signingConfigs {
         create("musik") {
